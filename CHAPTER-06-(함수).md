@@ -1,0 +1,600 @@
+## 함수
+* 1번 문제
+>> 직사각형의 둘레를 구하는 함수
+```
+#include<stdio.h>
+int get_perimeter(int a,int b) {
+
+	a = (a + b) * 2;
+	return a;
+}
+int main(void) {
+	int a, b;
+	
+	printf("가로? ");
+	scanf_s("%d", &a);
+	printf("세로? ");
+	scanf_s("%d", &b);
+
+	printf("직사각형의 둘레: %d", get_perimeter(a, b));
+}
+```
+* 2번 문제
+>> 정사각형의 넓이를 구하는 함수
+```
+#include<stdio.h>
+float get_area_of_squarer(float a) {
+
+	a = a * a;
+	return a;
+}
+int main(void) {
+	float a;
+	
+	printf("한 변의 길이? ");
+	scanf_s("%f", &a);
+	
+
+	printf("정사각형의 면적: %f", get_area_of_squarer(a));
+}
+```
+* 3번 문제
+>> 두 점 사이의 직선 거리를 구하는 함수
+```
+#include<stdio.h>
+#include<math.h>
+double distance(int a, int b, int c, int d){
+	float dis = 0;
+	
+	dis = sqrt(pow(c - a, 2) + pow(d - b, 2));
+	return dis;
+}
+int main(void) {
+	int a, b, c, d;
+	
+	printf("직선의 시작점 좌표? ");
+	scanf_s("%d %d", &a, &b);
+	printf("직선의 끝점 좌표? ");
+	scanf_s("%d %d", &c, &d);
+
+	printf("(%d,%d)~(%d,%d) 직선의 길이: %f", a, b, c, d, distance(a, b, c, d));
+}
+```
+* 4번 문제
+>> 제품의 가격과 한인율을 인자로 받아서 할인가를 리턴하는 함수
+```
+#include<stdio.h>
+int discount_price(int a,int b) {
+	
+	b = (1 - (0.01 * a)) * b;
+	return b;
+}
+int main(void) {
+	int a, b;
+
+	printf("할인율(%%)? ");
+	scanf_s("%d", &a);
+
+	for (;;) {
+		printf("제품의 가격? ");
+		scanf_s("%d", &b);
+		printf("할인가: %d원\n", discount_price(a, b));
+		if (b == 0) {
+			break;
+		}
+	}
+}
+```
+* 5번 문제
+>> 전달받은 정수가 짝수인지 홀수인지 검사하는 함수
+```
+#include<stdio.h>
+int is_even(int a) {
+	int even = 0;
+
+	if (a % 2 == 0) {
+		even++;
+	}
+	return even;
+}
+int is_odd(int a) {
+	int odd = 0;
+
+	if (a % 2 == 1) {
+		odd++;
+	}
+	return odd;
+}
+int main(void) {
+	int a;
+	int odd = 0;
+	int even = 0;
+
+	printf("정수를 빈칸으로 구분해서 입력하세요.(마지막에 0 입력)\n");
+
+	for (;;) {
+		scanf_s("%d", &a);
+
+		if (is_odd(a) == 1) {
+			odd++;
+		}
+		else {
+			even++;
+		}
+		if (a == 0) {
+			printf("입력받은 정수 중 짝수는 %d개, 홀수는 %d개입니다.", even - 1, odd);
+		}
+	}
+}
+```
+* 6번 문제
+>> 메뉴를 출력하고 선택된 메뉴 항목의 번호를 출력하는 함수
+```
+#include<stdio.h>
+int choose_menu(int a) {
+	
+		if (a == 1) {
+			printf("파일 열기를 수행합니다.\n");
+		}
+		if (a == 2) {
+			printf("파일 저장을 수행합니다.\n");
+		}
+		if (a == 3) {
+			printf("인쇄를 수행합니다.\n");
+		}
+		return 0;
+}
+int main(void) {
+	int a;
+	
+	for (;;) {
+		printf("[1. 파일 열기  2.파일 저장  3.인쇄  0.종료] ");
+		scanf_s("%d", &a);
+		choose_menu(a); 
+		if (a == 0) {
+			break;
+		}
+	}
+}
+```
+* 7번 문제
+>> 정수가 소수인지 검사하는 함수
+```
+#include<stdio.h>
+int is_prime(int n) {
+	int i, prime = 0;
+
+	for (int a = 2; a <= n; a++) {
+		i = 0; // 소수 검사값
+		for (int b = 1; b <= a; b++) {
+			if (a % b == 0)
+				i++;
+		}
+		if (i == 2) {
+			prime++;
+			printf("%10d", a);
+		}
+	}
+	
+	return prime;
+}
+int main(void) {
+	int n;
+
+	printf("1~N사이의 소수를 구합니다. N은? ");
+	scanf_s("%d", &n);
+	
+	printf("\n소수는 모두 %d개 입니다.", is_prime(n));
+}
+```
+* 8번 문제
+>> RGB값을 추출하는 함수
+```
+#include<stdio.h>
+int get_red(int a) {
+	return a >> 16;
+}
+int get_green(int a) {
+	a = a >> 8;
+	a = a & 0xFF;
+	return a;
+}
+int get_blue(int a) {
+	a = a & 0xFF;
+	return a;
+}
+int main(void) {
+	int a;
+
+	printf("RGB 색상? ");
+	scanf_s("%x", &a);
+
+	printf("RGB %X의 Red: %d, Greed: %d, Blue: %d", a, get_red(a), get_green(a), get_blue(a));
+}
+```
+* 9번 문제
+>> Red, Green, Blue 값을 전달받아 RGB값을 생성하는 함수
+```
+#include<stdio.h>
+int get_red(int a) {
+	return a >> 16;
+}
+int get_green(int a) {
+	a = a >> 8;
+	a = a & 0xFF;
+	return a;
+}
+int get_blue(int a) {
+	a = a & 0xFF;
+	return a;
+}
+int make_rgb(int a) {
+	int r, g, b;
+	int color = 0;
+	
+	r = get_red(a);
+	g = get_green(a);
+	b = get_blue(a);
+
+	color = color | (r << 16);
+	color = color | (g << 8);
+	color = color | b;
+
+	printf("RGB %X의 보색: %X", a, ~color); // 교제와 동일하게 00FF7F만 출력X FF00FF7F로 출력됨
+	
+	return 0;
+}
+int main(void) {
+	int a;
+
+	printf("RGB 색상? ");
+	scanf_s("%x", &a);
+
+	make_rgb(a);
+}
+```
+* 10번 문제
+>> rand 함수를 이용해 0 ~ 99 범위의 임의의 정수 10개를 출력하고 그 합계를 출력
+```
+#include<stdio.h>
+#include<stdlib.h>
+int random(int add) {
+	int random = 0;
+
+	for (int i = 0; i < 10; i++) {
+		random = rand() % 100;
+		printf("%5d", random);
+		add = random + add;
+	}
+	return add;
+}
+int main(void) {
+	int add = 0;
+
+	printf("0 ~ 99사이의 임의의 정수를 10개 생성해서 합계를 구합니다.\n");
+	printf("\n합계: %d", random(add));
+}
+```
+* 11번 문제
+>> 연산자 2개, 피연산자를 인자로 받아 사칙연산을 수행하는 함수
+```
+#include<stdio.h>
+float calculator(float a, float b, char c) {
+	float n = 0;
+
+	if (c == '+') {
+		n = a + b;
+	}
+	if (c == '-') {
+		n = a - b;
+	}
+	if (c == '*') {
+		n = a * b;
+	}
+	if (c == '/') {
+		n = a / b;
+	}
+	return n;
+}
+int main(void) {
+	float a = 0, b = 0;
+	char c;
+
+	for (;;) {
+		printf("수식 (0 0 0 입력 시 종료)? ");
+		scanf_s("%f %c %f", &a, &c, 30,&b);
+
+		if (a == 0 && b == 0 && c == '0') {
+			break;
+		}
+		printf("%f\n", calculator(a, b, c));
+	}
+}
+```
+* 12번 문제
+>> 윤년인지 검사하는 함수
+```
+#include<stdio.h>
+int is_leap_year(int i) {
+	for (i = 2000; i < 2101; i++) {
+		if ((i % 4 == 0) && (i % 100 != 0) || (i % 400 == 0)) {
+			printf("%d년  ", i);
+		}
+	}
+	return 0;
+}
+int main(void) {
+	int i = 0;
+
+	printf("2000년 ~ 2100년 사이의 윤년\n");
+	is_leap_year(i);
+}
+```
+* 13번 문제
+>> 연도와 월을 인자로 전달받아 그 달이 며칠인지 구하는 함수
+```
+#include<stdio.h>
+int get_days_of_month(int year) {
+	if ((year % 4 == 0) && (year % 100 != 0) || (year % 400 == 0)) {
+		printf("[ %d년 ]\n", year);
+		printf("1월: 31일	2월: 29일	3월: 31일	4월: 30일	5월: 31일	6월: 30일\n");
+		printf("7월: 31일	8월: 31일	9월: 30일	10월: 31일	11월: 30일	12월: 31일");
+	}
+	else {
+		printf("[ %d년 ]\n", year);
+		printf("1월: 31일	2월: 28일	3월: 31일	4월: 30일	5월: 31일	6월: 30일\n");
+		printf("7월: 31일	8월: 31일	9월: 30일	10월: 31일	11월: 30일	12월: 31일");
+	}
+	return 0;
+}
+int main(void) {
+	int year;
+
+	printf("연도? ");
+	scanf_s("%d", &year);
+
+	get_days_of_month(year);
+}
+```
+* 14번 문제
+>> 연, 월, 일을 전달받아 유효한 날짜인지 검사하는 함수
+```
+#include<stdio.h>
+int check_date (int year, int month, int date) {
+	int err = 0;
+	
+	if ((year % 4 == 0) && (year % 100 != 0) || (year % 400 == 0)) {
+		if (month < 0 || month > 12){
+			printf("잘못 입력하셨습니다. 유효한 날짜를 입력하세요.\n");
+			err = err + 1;
+		}
+		if ((month % 2 == 0 && date > 30) || (month == 2 && date > 29) || (month % 1 && date > 31)){
+			printf("잘못 입력하셨습니다. 유효한 날짜를 입력하세요.\n");
+			err = err + 1;
+		}			
+	}	else if (month < 0 || month > 12) {
+			printf("잘못 입력하셨습니다. 유효한 날짜를 입력하세요.\n");
+			err = err + 1;
+			
+			if ((month % 2 == 0 && date > 30) || (month == 2 && date > 28) || (month % 1 && date > 31)){
+			printf("잘못 입력하셨습니다. 유효한 날짜를 입력하세요.\n");
+			err = err + 1;
+			}
+		}
+	return err;
+}
+int main(void) {
+	int year, month, date;
+	int err = 0;
+	
+	for (;;) {
+		printf("날짜 (연 월 일)? ");
+		scanf_s("%d %d %d", &year, &month, &date);
+				
+		if (check_date(year, month, date) == 0) {
+			printf("입력한 날짜는 %d년 %d월 %d일 입니다.\n", year, month, date);
+			break;
+		}
+	}
+}
+```
+* 15번 문제
+>> 정수를 몇 번째 자리에서 반올림할지 지정하는 함수
+```
+#include<stdio.h>
+#include<math.h>
+int round_pos(int n) {
+	int a = 0, c = 0;
+
+	c = pow(10, n);
+	a = (((1357 + (5 * c)) / (10 * c)) * (10 * c));
+	return a;
+}
+int main(void) {
+	
+	for (int n = 0; n < 3; n++) {
+	printf("%d번째 자리에서 반올림한 결과: %d\n", n, round_pos(n));
+	}
+}
+```
+* 16번 문제
+>> 32비트데이터와 비트 위치 pos를 인자로 전달받아 32비트 데이터의 pos번째 비트가 1이면 1 아니면 0을 리턴하는 함수
+```
+#include<stdio.h>
+int Re(int n) { // 16진수의 자릿수를 리턴
+	int i = 0;
+	while (1) {
+		if (n != 0) {
+			i++;
+			n = n / 16;
+		}
+		else
+			break;
+	}
+	return i;
+}
+void prtBin(int n) { // 2진수를 출력
+	int i = 9;
+	int a = 1;
+	
+	for (i; i >= 0; i--) {
+		if (n & (a << i))
+			printf("1");
+		else
+			printf("0");
+	}
+}
+void prtBCD(int n) { // BCD코드 출력
+	int l, i;
+	int a = 1;
+	int b;
+
+	l = Re(n);
+
+	for (i = 1; i < l; i++) {
+		a *= 16;
+	}
+	for (i = 1; i <= l; i++) {
+		b = n / a;
+		prtBin(b);
+		printf("   ");
+		n = n - b * a;
+		a /= 16;
+	}
+}
+int main(void) {
+	int n;
+	printf("정수? ");
+	scanf_s("%x", &n);
+	
+	prtBCD(n);
+}
+```
+* 17번 문제
+>> 전달된 점의 좌표가 어느 사분면의 점인지 알려주는 함수
+```
+#include<stdio.h>
+int get_quadrant(int x,int y) {
+
+	if (x > 0 && y > 0) {
+		printf("1사분면에 있습니다.\n");
+		return 1;
+	}
+	if (x < 0 && y > 0) {
+		printf("2사분면에 있습니다.\n");
+		return 2;
+	}
+	if (x < 0 && y < 0) {
+		printf("3사분면에 있습니다.\n");
+		return 3;
+	}
+	if (x > 0 && y < 0) {
+		printf("4사분면에 있습니다.\n");
+		return 4;
+	}
+	return 0;
+}
+int main(void) {
+	int x, y;
+
+	for (;;) {
+		printf("점의 좌표 (x, y)? ");
+		scanf_s("%d %d", &x, &y);
+
+	if (get_quadrant(x, y) == 0)
+		break;
+	}
+
+}
+```
+* 18번 문제
+>> 정수의 약수를 구해서 출력하는 함수
+```
+#include<stdio.h>
+#include<stdlib.h>
+int divisors(int a) {
+	int i, count = 0;
+	
+	printf("%d의 약수: ",a);
+
+	for (i = 1; i <= a; i++) {
+		if (a % i == 0) {
+			count++;
+			printf(" %d ", i);
+		}
+		
+	}
+	printf("==> 총 %d개\n", count);
+	return 0;
+}
+int main(void) {
+	int i;
+	
+	for (i = 0; i < 3; i++) {
+		int a = rand() % 1000;
+		divisors(a);
+	}
+}
+```
+* 19번 문제
+>> 수치 데이터와 스케일을 인자로 받아 그래프를 출력하는 함수
+```
+#include<stdio.h>
+#include<stdlib.h>
+int make_graph(int a) {
+	a = a / 100;
+
+	for (int i = 0; i <= a; ++i) {
+		printf("*");
+	}
+	printf("\n");
+	return 0;
+}
+int main(void) {
+	int i;
+	
+	for (i = 0; i < 3; i++) {
+		int a = rand() % 10000;
+		printf("%d: ", a);
+		make_graph(a);
+	}
+}
+```
+* 20번 문제
+>> 전기 요금을 계산하는 함수
+```
+#include<stdio.h>
+int electric_charge(unsigned int kwh) {
+	float a = 0, b = 0;
+	
+	if (kwh < 201) {
+		a = 910;
+		b = 93.3 * kwh;
+	}
+	if (200 < kwh < 401) {
+		a = 1600;
+		b = 187.9 * (kwh - 200) + (200 * 93.3);
+	}
+	if (400 < kwh) {
+		a = 7300;
+		b = 280.6 * (kwh - 400) + (200 * 93.3) + (200 * 187.9);
+	}
+	printf("전기 요금 합계: %.0f원\n", a + b);
+
+	return a + b;
+}
+int main(void) {
+	unsigned int kwh;
+	
+	for (;;) {
+		printf("월 사용량 (kwh)? ");
+		scanf_s("%d", &kwh);
+
+		if (electric_charge(kwh) <= 0) {
+			break;
+		}
+	}
+}
+```
+
+>> 리턴값을 고려하지 않은 문제가 몇개 있습니다.

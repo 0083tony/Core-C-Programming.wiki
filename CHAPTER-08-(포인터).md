@@ -1,0 +1,462 @@
+## 포인터
+* 1번 문제
+```
+#include<stdio.h>
+int main(void) {
+	double arr[3];
+	double* p;
+
+	for (int i = 0; i < 3; i++) {
+		p = &arr[i];
+		printf("x[%d]의 주소: %p\n", i, p);
+	}
+}
+```
+* 2번 문제
+```
+#include<stdio.h>
+int main(void) {
+	float arr[10] = { 0.1,2,3.4,5.2,4.5,7.8,9.7,1.4,6.6,7.2 };
+	float *p;
+	
+	for (int i = 0; i < 10; i++) {
+		p = &arr[i];
+		printf("%6.2f", *p);
+	}
+}
+```
+* 3번 문제
+```
+#include<stdio.h>
+int main(void) {
+	int arr[10] = { 44,32,65,23,45,76,77,89,23,45 };
+	int* p;
+	p = &arr[0];
+	
+	printf("배열: ");
+	for (int i = 0; i < 10; i++) {
+		printf("%d ", *p);
+		p++;
+	}
+	printf("\n역순: ");
+	for (int i = 0; i < 10; i++) {
+		p--;
+		printf("%d ", *p);
+	}
+}
+```
+* 4번 문제
+```
+#include<stdio.h>
+int main(void) {
+	float arr[10] = { 0.1,2,3.4,5.2,4.5,7.8,9.7,1.4,6.6,7.2 };
+	float* p;
+	float avg = 0;
+
+	printf("배열: ");
+	for (int i = 0; i < 10; i++) {
+		printf("%6.2f", arr[i]);
+		p = &arr[i];
+		avg = *p + avg;
+	}
+	printf("\n평균: %f", avg / 10);
+}
+```
+* 5번 문제
+```
+#include<stdio.h>
+int main(void) {
+	int arr[10];
+	int a, b, * p;
+
+	printf("첫번째 항? ");
+	scanf_s("%d", &a);
+	printf("공창? ");
+	scanf_s("%d", &b);
+
+	arr[0] = a;
+	p = &arr[0];
+
+	printf("등차수열: ");
+	for (int i = 0; i < 10; i++) {
+		printf("%d ", *p);
+		*p = *p + b;
+	}
+}
+```
+* 6번 문제
+```
+#include<stdio.h>
+int get_min_max(int *arr) {
+	int max = arr[0], min = arr[0];
+
+	for (int i = 0; i < 10; i++) {
+		if (min >= arr[i]) {
+			min = arr[i];
+		}
+		if (max <= arr[i]) {
+			max = arr[i];
+		}
+	}
+	printf("\n최대값: %d\n", max);
+	printf("최소값: %d\n", min);
+	return 0;
+}
+int main(void) {
+	int arr[10] = { 23,45,62,12,99,83,23,50,72,37 };
+	
+	printf("배열: ");
+	for (int i = 0; i < 10; i++) {
+		printf("%d ", arr[i]);
+	}
+	get_min_max(arr);
+}
+```
+* 7번 문제
+```
+#include<stdio.h>
+void reverse_array(double *arr) {
+	double* p;
+	p = &arr[10];
+	
+	printf("\n역순: ");
+	for (int i = 0; i < 10; i++) {
+		p--;
+		printf("%5.1f", *p);
+	}
+}
+int main(void) {
+	double arr[10] = { 1.2,3.1,4.3,4.5,6.7,2.3,3.8,7.9,2.3,5.8 };
+	
+	printf("배열: ");
+	for (int i = 0; i < 10; i++) {
+		printf("%5.1f", arr[i]);
+	}
+	reverse_array(arr);
+}
+```
+* 8번 문제
+```
+#include<stdio.h>
+void fill_array(int* parr, int* a) {
+	*parr = *a;
+}
+int main(void) {
+	int arr[20];
+	int a;
+
+	printf("배열의 원소에 저장할 값? ");
+	scanf_s("%d", &a);
+
+	printf("배열: ");
+	for (int i = 0; i < 20; i++) {
+		fill_array(arr, &a);
+		printf("%d ", *arr);
+	}
+}
+```
+* 9번 문제
+```
+#include<stdio.h>
+void fill_array_2D(int (*arr)[5], int *a) {
+	for (int i = 0; i < 4; i++) {
+		for (int j = 0; j < 5; j++) {
+			arr[i][j] = *a;
+			printf("%d ", arr[i][j]);
+		}
+		printf("\n");
+	}
+}
+int main(void) {
+	int arr[4][5];
+	int a;
+
+	printf("배열의 원소에 저장할 값? ");
+	scanf_s("%d", &a);
+	
+	fill_array_2D(arr, &a);
+}
+```
+* 10번 문제
+```
+#include<stdio.h>
+void add_matrix(int(*arr)[3], int(*brr)[3]) {
+	printf("X+Y 행렬:\n");
+	for (int i = 0; i < 3; i++) {
+		for (int j = 0; j < 3; j++) {
+			printf("%4d", arr[i][j] + brr[i][j]);
+		}
+		printf("\n");
+	}
+}
+int main(void) {
+	int arr[3][3] = { {10,20,30},{40,50,60},{70,80,90} };
+	int brr[3][3] = { {9,8,7},{6,5,4},{3,2,1} };
+	
+	printf("X 행렬:\n");
+	for (int i = 0; i < 3; i++) {
+		for (int j = 0; j < 3; j++) {
+			printf("%3d ", arr[i][j]);
+		}
+		printf("\n");
+	}
+	printf("Y 행렬:\n");
+	for (int i = 0; i < 3; i++) {
+		for (int j = 0; j < 3; j++) {
+			printf("%3d ", brr[i][j]);
+		}
+		printf("\n");
+	}
+	add_matrix(arr, brr);
+}
+```
+* 11번 문제
+```
+#include<stdio.h>
+void get_rect_info(int *a, int *b) {
+	int area, girth;
+
+	area = (*a) * (*b);
+	girth = (*a + *b) * 2;
+
+	printf("넓이: %d, 둘레: %d", area, girth);
+}
+int main(void) {
+	int a, b;
+
+	printf("가로? ");
+	scanf_s("%d", &a);
+	printf("세로? ");
+	scanf_s("%d", &b);
+
+	get_rect_info(&a, &b);
+}
+```
+* 12번 문제
+```
+#include<stdio.h>
+void find_all_in_array(int* arr, int a) {
+	int count = 0;
+	for (int i = 0; i < 10; i++) {
+		if (arr[i] == a) {
+			count++;
+		}
+	}
+	printf("찾은 항목은 모두 %d개입니다.\n", count);
+	printf("찾은 항목의 인덱스: ");
+	for (int i = 0; i < 10; i++) {
+		if (arr[i] == a) {
+			printf("%3d", i);
+		}
+	}
+}
+int main(void) {
+	int arr[10] = { 12,45,62,12,99,83,23,12,72,37 };
+	int a;
+
+	for (int i = 0; i < 10; i++) {
+		printf("%3.d", arr[i]);
+	}
+	printf("\n찾을 값? ");
+	scanf_s("%d", &a);
+	find_all_in_array(arr, a);
+}
+```
+* 13번 문제
+```
+#include<stdio.h>
+int swap_array(int* arr, int* brr) {
+	int temp[10];
+	for (int i = 0; i < 10; i++) {
+		temp[i] = arr[i];
+	}
+	for (int i = 0; i < 10; i++) {
+		arr[i] = brr[i];
+		brr[i] = temp[i];
+	}
+	return 0;
+}
+int main(void) {
+	int arr[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+	int brr[10] = { 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 };
+
+	printf("a:");
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", arr[i]);
+	}
+	printf("\nb:");
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", brr[i]);
+	}
+	printf("\n<< swap_array 호출 후 >>\n");
+
+	swap_array(arr, brr);
+
+	printf("a:");
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", arr[i]);
+	}
+	printf("\nb:");
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", brr[i]);
+	}
+}
+```
+* 14번 문제
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<time.h>
+void rand_array(int *arr) {
+	for (int i = 0; i < 10; i++) {
+		arr[i] = rand() % 100;
+	}
+}
+int main(void) {
+	srand(time(NULL));
+	int arr[10];
+	int count = rand() % 10;
+	
+	printf("count = %d\n", count);
+	for (int i = 0; i < count; i++) {
+		rand_array(arr);
+		for (int j = 0; j < 10; j++) {
+			printf("%4d", arr[j]);
+		}
+		printf("\n");
+	}
+}
+```
+* 15번 문제
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<time.h>
+void sort_array(int *arr) {
+	int temp
+	for (int i = 0; i < 10; i++) {
+		for (int j = 0; j < 9; j++) {
+			if (arr[j] > arr[j + 1]) {
+				temp= arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = temp
+			}
+		}
+	}
+	printf("\n정렬 후:");
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", arr[i]);
+	}
+}
+int main(void) {
+	srand(time(NULL));
+	int arr[10];
+
+	printf("정렬 전:");
+	for (int i = 0; i < 10; i++) {
+		arr[i] = rand() % 100;
+		printf("%3d", arr[i]);
+	}
+	sort_array(arr);
+}
+```
+* 16번 문제
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<time.h>
+void Ascending(int *arr) {
+	int temp;
+	for (int i = 0; i < 10; i++) {
+		for (int j = 0; j < 9; j++) {
+			if (arr[j] > arr[j + 1]) {
+				temp = arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = temp;
+			}
+		}
+	}
+	printf("\n오름차순 정렬 후:");
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", arr[i]);
+	}
+}
+void Descending(int* arr) {
+	int min;
+	for (int i = 0; i < 10; i++) {
+		for (int j = 0; j < 9; j++) {
+			if (arr[j] < arr[j + 1]) {
+				min = arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = min;
+			}
+		}
+	}
+	printf("\n내림차순 정렬 후:");
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", arr[i]);
+	}
+}
+int main(void) {
+	srand(time(NULL));
+	int arr[10];
+
+	printf("정렬 전:");
+	for (int i = 0; i < 10; i++) {
+		arr[i] = rand() % 100;
+		printf("%3d", arr[i]);
+	}
+	Ascending(arr);
+	Descending(arr);
+}
+```
+* 17번 문제
+```
+#include<stdio.h>
+void add_to_multiset(int* arr, int i, int a) {
+	for (int j = 0; j <= i; j++) {
+		printf("%d ", arr[j]);
+	}
+}
+int main(void) {
+	int arr[10];
+	int a;
+
+	for (int i = 0; i < 10; i++) {
+		printf("배열에 추가할 원소? ");
+		scanf_s("%d", &a);
+		arr[i] = a;
+		add_to_multiset(arr,i, a);
+		printf("\n");
+	}
+}
+
+```
+* 18번 문제
+```
+#include<stdio.h>
+void add_to_set(int* arr, int i, int a) {
+	for (int j = 0; j <= i; j++) {
+		printf("%d ", arr[j]);
+	}
+}
+int main(void) {
+	int arr[10];
+	int a;
+
+	for (int i = 0; i < 10; i++) {
+		printf("배열에 추가할 원소? ");
+		scanf_s("%d", &a);
+		arr[i] = a;
+		for (int n = 0; n < i; n++) {
+			if (arr[n] == arr[i]) {
+				printf("\n해당 원소가 이미 [%d]에 존재합니다.\n", n);
+				i--;
+			}
+		}
+		add_to_set(arr,i, a);
+		printf("\n");
+	}
+}
+
+```

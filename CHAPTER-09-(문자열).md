@@ -1,0 +1,575 @@
+## 문자열
+* 1번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+int main(void) {
+	char str[256];
+	int a = 0;
+	
+	printf("문자열? ");
+	scanf_s("%[^\n]s", str, 256);
+
+	int n = strlen(str);
+
+	for (int i = 0; i < n; i++) {
+		if (isspace(str[i]))
+			a++;
+	}
+
+	printf("공백 문자의 개수: %d", a);
+}
+```
+* 2번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+void remove_space(char* str) {
+	char* pstr = str;
+
+	while (*str != 0) {
+		if (*str != ' ') {
+			if (pstr != str)
+				* pstr = *str;
+			pstr++;
+		}
+		str++;
+	}
+	*pstr = 0;
+}
+int main(void) {
+	char str[256];
+
+	printf("문자열? ");
+	scanf_s("%[^\n]s", str, 256);
+	remove_space(str);
+	printf("공백 문자 제거후: %s", str);
+}
+```
+* 3번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+int main(void) {
+	char str[256];
+	int n;
+
+	printf("문자열? ");
+	scanf_s("%[^\n]", str, 256);
+
+	n = strlen(str);
+	
+	for (int i = 0; i < n; i++) {
+		if (isupper(str[i])) {
+			str[i] = tolower(str[i]);
+		}
+		else if (islower(str[i])) {
+			str[i] = toupper(str[i]);
+		}
+	}
+	printf("변환 후: %s", str);
+}
+```
+* 4번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+void reverse_string(char* str, int n) {
+	char temp;
+
+	for (int i = 0; i < n / 2; i++) {
+		temp = str[i];
+		str[i] = str[(n - 1) - i];
+		str[(n - 1) - i] = temp;
+	}
+}
+int main(void) {
+	char str[256];
+	int n;
+
+	printf("문자열? ");
+	scanf_s("%[^\n]", str, 256);
+
+	n = strlen(str);
+	
+	reverse_string(str, n);
+	printf("변환 후: %s", str);
+}
+```
+* 5번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define SIZE 255
+int strcmp_ic(char* a, char* b) {
+
+	while (*a >= 'A' && *a <= 'Z') {
+		*a = *a + 32;
+	}
+	while (*b >= 'A' && *b <= 'Z') {
+		*b = *b + 32;
+	}
+	if (*a == *b) {
+		return 1;
+	}
+	else
+		return -1;
+}
+int main(void) {
+	char a[SIZE] = "";
+	char b[SIZE] = "";
+	
+	printf("첫 번째 문자열? ");
+	gets_s(a, sizeof(a));
+	printf("두 번째 문자열? ");
+	gets_s(b, sizeof(b));
+
+	if (strcmp_ic(a, b) < 0) {
+		printf("%s와 %s가 다릅니다.\n", a, b);
+	}else
+		printf("%s와 %s가 같습니다.\n", a, b);
+}
+```
+* 6번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+void check_time_str(char* time) {
+	int T = 0;
+	
+	if (time[0] >= '0' && time[0] <= '2') { // hour
+		if (time[1] >= '0' && time[1] <= '9') 
+			T++;
+		if (time[0] == '2' && time[1] >= '5') 
+			T--;
+		if (time[2] >= '0' && time[2] <= '5') { //min
+			if (time[3] >= '0' && time[3] <= '9') 
+				T++;
+		}
+		if (time[4] >= '0' && time[4] <= '5') { //sec
+			if (time[5] >= '0' && time[5] <= '9')
+				T++;
+		}
+	}
+	if (time[0] == '2' && time[1] == '4') { // if time over 24:00:00 false
+		if (time[2] != '0' || time[3] != '0' || time[4] != '0' || time[5] != '0')
+			T++;
+	}
+	if (T != 3) {
+		printf("잘못 입력했습니다. hhmmss형식으로 입력하세요.\n");
+	}
+	else
+		printf("%s는 유효한 시간입니다.\n", time);
+}
+int main(void) {
+	char time[MAX];
+
+	for (;;) {
+		printf("시간(. 입력 시 종료)? ");
+		scanf_s("%s", &time, MAX);
+		check_time_str(time);
+		if (*time == '.')
+			break;
+	}
+}
+```
+* 7번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+void check_phone_str(char* phone) {
+	int T = 0;
+	if (phone[0] == '0' && phone[1] == '1' && phone[2] == '0') {
+		for (int i = 3; i <= 10; i++) {
+			if (phone[i] >= '0' && phone[i] <= '9')
+				T++;
+		}
+	}
+	if (T == 8)
+		printf("%s는 유효한 전화번호입니다.\n", phone);
+	else
+		printf("잘못 입력했습니다. 01012345678 형식으로 입력하세요.\n");
+
+}
+int main(void) {
+	char phone[MAX];
+
+	for (;;) {
+		printf("전화번호(. 입력 시 종료)? ");
+		scanf_s("%s", &phone, MAX);
+		check_phone_str(phone);
+		if (*phone == '.')
+			break;
+	}
+}
+```
+* 8번 문제
+```
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+int main(void) {
+	char pass[MAX] = "";
+	int a = 0;
+	size_t b;
+
+	for (;;) {
+		printf("문자열? ");
+		scanf_s("%[^\n]s", &pass, MAX);
+		
+		if (*pass == '.')
+			break;
+		
+		printf("암호 키(정수)? ");
+		scanf_s("%d", &a);
+		getchar(); // 버퍼에 남아있는 \n을 지우지않으면 scanf %s를 무시하게됨.
+
+		b = strlen(pass);
+		for (int i = 0; i < b; i++) {
+			pass[i] = pass[i] + a;
+		}
+		printf("암호화된 문자열: %s\n", pass);
+	}
+}
+```
+* 9번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS // stract 경고로 컴파일에러 방지
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+int main(void) {
+	char name[MAX] = "";
+	char extn[MAX] = "";
+	char dot[2] = ".";
+
+	printf("파일명? ");
+	scanf("%[^\n]s", name);
+	getchar();
+	printf("확장자? ");
+	scanf("%[^\n]s", extn);
+
+	strcat(name, dot);
+	strcat(name, extn);
+
+	printf("전체 파일명:  %s", name);
+}
+```
+* 10번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+int main(void) {
+	char name[MAX] = "";
+	
+	
+	for (;;) {
+		printf("영문 이름? ");
+		scanf("%[^\n]s", name);
+		getchar();
+		if (*name == '.') {
+			break;
+		}
+		printf("이니셜: ");
+		_strupr(name);
+
+		for (int i = 0; i < strlen(name); i++) {
+			if (i == 0) {
+				printf("%c", name[0]);
+			}
+			if (isblank(name[i])) {
+				printf("%c", name[i + 1]);
+			}
+		}
+		printf("\n");
+	}
+	
+}
+```
+* 11번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+int main(void) {
+	char word[MAX] = "";
+	char check_word;
+	int count = 0;
+
+	printf("word? ");
+	scanf("%s", word);
+	check_word = word[strlen(word)-1];
+	count++;
+	for (;;) {
+		start:
+		printf("word? ");
+		scanf("%s", word);
+		if (strlen(word) < 3) {
+			printf("too short, try again\n");
+			goto start;
+		}else if (check_word != word[0]) {
+			printf("WRONG WORD!!! YOU FAILED!!\n");
+			printf("count: %d", count);
+			break;
+		}
+		check_word = word[strlen(word) - 1];
+		count++;
+	}
+}
+
+```
+* 12번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+void reverse(char* word) {
+	size_t size = strlen(word);
+	char temp;
+
+	for (size_t i = 0; i < size / 2; i++) {
+		temp = word[i];
+		word[i] = word[(size - 1) - i];
+		word[(size - 1) - i] = temp;
+	}
+}
+int main(void) {
+	char word[MAX] = "";
+	char wordA[MAX] = "";
+	char wordB[MAX] = "";
+	size_t  a, n;
+
+	printf("문자열? ");
+	scanf("%[^\n]s", word);
+	n = strlen(word);
+	for (;;) {
+		printf("이동할 글자수? ");
+		scanf("%zd", &a);
+		if (a == 0)break;
+		getchar();
+		for (size_t i = 0; i < n; i++) {
+			if (i < n - a) {
+				wordA[i] = word[i];
+			}
+			else wordB[n-i-1] = word[i];
+		}
+		reverse(wordB);
+		printf("%s%s\n", wordB, wordA);
+	}
+}
+```
+* 13번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<ctype.h>
+#include<time.h>
+#define MAX 256
+int main(void) {
+	srand((unsigned int)time(0));
+	char tip[3][MAX] = {
+		"Live Photo의 스틸 이미지를 변경할 수 있습니다.",
+		"스크린 타임에서 iPhone의 하루 사용 시간을 확인할 수 있습니다.",
+		"C는 너무 재미가 없어요..빨리 Python 탈출합시다."
+	};
+	printf("엔터키를 누를 때마다 사용 팁을 보여줍니다.\n");
+	while (getchar() != EOF) {
+		int a = rand() % 3;
+		printf("%s\n", tip[a]);
+	}
+}
+```
+* 14번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+int main(void) {
+	char ID[MAX] = "";
+	size_t a;
+	
+	start:
+	printf("ID? ");
+	scanf("%s", ID);
+	a = strlen(ID);
+	if (a < 8) {
+		printf("ID는 8자 이상이어야 합니다.\n");
+		goto start;
+	}
+	if (ID[0] >= '0' && ID[0] <= '9') {
+		printf("ID는 영문자로 시작해야 합니다.\n");
+		goto start;
+	}
+	for (size_t i = 0; i < a; i++) {
+		if (ID[i] >= '!' && ID[i] <= '/' || ID[i] >= ';' && ID[i] <= '@') {
+			printf("ID는 영문자와 숫자로만 구성되어야 합니다.\n");
+			goto start;
+		}
+	}
+	printf("%s는 ID로 사용할 수 있습니다.\n", ID);
+}
+
+```
+* 15번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<ctype.h>
+int time_to_string(char* time, int a, int h, int m, int s) {
+
+	if (h > 24 || m > 60 || s > 60) {
+		return -1;
+	}
+	sprintf(&time[0], "% d", h);
+	sprintf(&time[4], "% d", m);
+	sprintf(&time[8], "% d", s);
+	time[3] = ':';
+	time[7] = ':';
+
+	return a;
+}
+int main(void) {
+	char time[12];
+	int h, m, s;
+	int a = strlen(time);
+
+	printf("시 분 초? ");
+	scanf("%d %d %d", &h, &m, &s);
+	time_to_string(time, a, h, m, s);
+	printf("%s", time);
+}
+```
+* 16번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<ctype.h>
+#define MAX 256
+/*
+1. ID: abc123  PASS:123abc
+2. ID: mmm123  PASS:123mmm
+3. ID: mango   PASS:delicious
+4. ID: need    PASS:money
+5. ID: admin   PASS:wnat_to_go_home
+*/
+int main(void) {
+	int num = 0;
+	char ID[5][MAX]{
+		"abc123",
+		"mmm123",
+		"mango",
+		"need",
+		"admin"
+	};
+	char PASS[5][MAX]{
+		"123abc",
+		"123mmm",
+		"delicious",
+		"money",
+		"wnat_to_go_home"
+	};
+	char id[MAX] = "";
+	char pass[MAX] = "";
+	
+	for (;;) {
+		printf("ID: ");
+		scanf("%s", id);
+		printf("PW: ");
+		scanf("%s", pass);
+
+		for (int i = 0; i < 5; i++) {
+			if (strcmp(ID[i],id)==0) { //check ID
+				if (strcmp(PASS[i], pass) == 0) { //check PW
+					printf("로그인 성공!\n");
+					break;
+				}
+				else printf("패스워드가 틀렸습니다.\n");
+			}
+		}printf("해당 id가 없습니다.\n");
+		num++;
+		if (num == 3) {
+			printf("로그인 실패 횟수 초과\n");
+			break;
+		}
+	}
+		
+}
+```
+* 17번 문제
+```
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<ctype.h>
+void add(const char(*psong)[41],  int b) {
+	printf("노래제목?");
+	getchar();
+	scanf("%[^\n]s" , psong[b]);
+}
+void modify(const char(*psong)[41], int b) {
+	char search[41];
+	printf("찾을 노래 제목? ");
+	getchar();
+	scanf("%[^\n]s", search);
+	for (size_t i = 0; i < b; i++) {
+		if (psong[i][41] == *search) {
+			printf("수정할 제목? ");
+			getchar();
+			scanf("%[^\n]s", psong[i+1]);
+		}
+		else printf("노래를 찾을수 없습니다.\n");
+	}
+}
+void list(const char(*psong)[41],  int b) {
+	printf("<<노래목록>>\n");
+	for (size_t i = 0; i < b; i++) {
+		printf("%s\n", psong[i]);
+	}
+}
+int main(void) {
+	char song[20][41];
+	unsigned int a, b = 0;
+
+	for (;;) {
+		printf("[ 0.종료 1.추가 2.수정 3.목록 ] 선택? ");
+		scanf("%d", &a);
+		if (a > 3) {
+			printf("올바른 숫자를 입력해 주세요.\n");
+		}
+		if (a == 1) {
+			add(song, b);
+			b++;
+		}
+		if (a == 2)modify(song, b);
+		if (a == 3)list(song, b);
+		if (a == 0)break;
+	}
+}
+```

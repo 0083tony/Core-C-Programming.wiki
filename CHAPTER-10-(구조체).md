@@ -1,0 +1,157 @@
+## 구조체
+* 1번 문제
+>> 비밀번호는 *로 출력하는 로그인 프로그램을 구조체를 이용해 만들어보자
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+#include<string.h>
+struct Login {
+	char ID[20];
+	char Password[20];
+};
+int main() {
+	struct Login a;
+	
+	printf("ID? ");
+	scanf("%s", a.ID);
+	printf("Password? ");
+	scanf("%s", a.Password);
+
+	size_t n = strlen(a.Password);
+
+	printf("ID: %s\n", a.ID);
+	printf("Password: ");
+	for (size_t i = 0; i < n; i++) {
+		printf("*");
+	}
+}
+```
+* 2번 문제
+>> 구조체를 사용해 아이디, 패스워드 모두 소문자로 저장하고, 출력하는 함수 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+#include<string.h>
+struct Login {
+	char ID[20];
+	char Password[20];
+};
+void make_lower(char* ID, char* Password) {
+	_strlwr(ID); // error C4996로 인해 strlwr 함수 앞에 '_'을 추가
+	_strlwr(Password);
+}
+void print_login(char *ID, int n) {
+	printf("ID: %s\n", ID);
+	printf("Password: ");
+	for (size_t i = 0; i < n; i++) {
+		printf("*");
+	}
+}
+int main() {
+	struct Login a;
+	
+	printf("ID? ");
+	scanf("%s", a.ID);
+	printf("Password? ");
+	scanf("%s", a.Password);
+	size_t n = strlen(a.Password);
+	make_lower(a.ID, a.Password);
+	print_login(a.ID, n);
+}
+```
+* 3번 문제
+>> 구조체 배열을 이용해 등록해둔 5개의 아이디, 비밀번호와 비교해 같으면 "로그인 성공"이라 출력하는 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+#include<string.h>
+typedef struct Login {
+	char ID[20];
+	char Password[20];
+} Login;
+int main() {
+	char ID[20];
+	char Password[20];
+
+	Login arr[5] = {
+	{"C#","C++"},
+	{"Node.js","MySQL"},
+	{"html","css"},
+	{"JQuery","React.js"},
+	{"Git","Github"}
+	};
+	for (;;) {
+		printf("ID? ");
+		scanf("%s", ID);
+		if (*ID == '.')break;
+		getchar();
+		printf("Password? ");
+		scanf("%s", Password);
+		for (size_t i = 0; i < 5; i++) {
+			if (*ID == *arr[i].ID) {
+				if (*Password == *arr[i].Password) {
+					printf("로그인 성공\n");
+				}
+			}
+		}
+	}
+}
+```
+* 4번 문제
+>> 구조체를 이용해 입력받은 날짜를 출력하는 함수 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <string.h>
+struct AA{
+	int year = 0;
+	int month = 0;
+	int date = 0;
+};
+void print_date(int year, int month, int date) {
+	printf("%d / %d / %d\n", year, month, date);
+}
+int main(void){
+	struct AA a;
+
+	printf("연? ");
+	scanf("%d", &a.year);
+	printf("월? ");
+	scanf("%d", &a.month);
+	printf("일? ");
+	scanf("%d", &a.date);
+	
+	print_date(a.year, a.month, a.date);
+	return 0;
+}
+```
+* 5번 문제
+>> 'localtime' 함수를 사용해 오늘의 날짜를 출력하는 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+struct DATE {
+	int year;
+	int month;
+	int date;
+};
+struct DATE set_as_today(void) {
+	time_t t = time(NULL);
+	struct tm* today = localtime(&t);
+	struct DATE ti;
+	ti.year = today->tm_year + 1900;
+	ti.month = today->tm_mon + 1;
+	ti.date = today->tm_mday;
+	return ti;
+}
+void printf_date(struct DATE ti) {
+	printf("오늘의 날짜는 %d / %d / %d 입니다.\n", ti.year, ti.month, ti.date);
+}
+int main(void) {
+	struct DATE ti;
+	ti = set_as_today();	
+	printf_date(ti);
+}
+```

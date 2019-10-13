@@ -91,3 +91,84 @@ int main(void) {
 	}
 }
 ```
+* 5번 문제
+>> 재귀 함수를 사용하여 N의 거듭제곱을 구하는 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+int power(int num,int i) {
+	if (i == 0)
+		return 1;
+	else
+		return num * power(num, i - 1);
+}
+int main(void) {
+	int num;
+	printf("밑(base)? ");
+	scanf("%d", &num);
+	for (int i = 0; i < 10; i++) {
+		printf("%d ^ %d = %d\n", num, i, power(num, i));
+	}
+}
+```
+* 6번 문제
+>> 5번 문제의 거듭제곱 프로그램을 'Dynamic Programming'을 사용해 개선시킨 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+int arr[10][10];
+int power(int num,int i) {
+	if (i == 0)
+		return 1;
+	else
+		return arr[num][i] = num * power(num, i - 1);
+}
+int main(void) {
+	int num;
+	printf("밑(base)? ");
+	scanf("%d", &num);
+	for (int i = 0; i < 10; i++) {
+		printf("%d ^ %d = %d\n", num, i, power(num, i));
+	}
+}
+```
+* 7번 문제
+>> 재귀 함수를 사용해 피보나치 수열과 거듭제곱을 구하는 함수의 함수포인터를 사용한 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+int fibonacci(int num) {
+	if (num == 0)
+		return 0;
+	else if (num == 1)
+		return 1;
+	else return fibonacci(num - 1) + fibonacci(num - 2);
+}
+int power(int num, int i) {
+	if (i == 0)
+		return 1;
+	else
+		return num * power(num, i - 1);
+}
+int main(void) {
+	int (*fibo)(int);
+	int (*po)(int, int);
+	int num;
+	int result;
+	fibo = fibonacci;
+	po = power;
+	printf("밑(base)? ");
+	scanf("%d", &num);
+	for (int i = 0; i < 10; i++) {
+		result = po(num, i);
+		printf("%d ^ %d = %d\n", num, i, result);
+	}
+	printf("\n\n");
+	printf("피보나치 수를 입력하세요 ");
+	scanf("%d", &num);
+	for (int i = 1; i <= num; i++) {
+		result = fibo(i);
+		printf("%d ", result);
+	}
+}
+```

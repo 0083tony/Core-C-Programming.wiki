@@ -172,3 +172,125 @@ int main(void) {
 	}
 }
 ```
+* 8번 문제
+>> 함수 포인터를 이용해 콜백 함수를 사용해, 정수형 배열을 특정 값으로 채우는 프로그램
+```
+#include <stdio.h>
+typedef int (*fill_array)(int);
+int increment_it(int num) {
+	return num;
+}
+int increase_from_0(int num) {
+	return num + 1;
+}
+int squared(int num) {
+	return num * num;
+}
+int fill_0(int num) {
+	return num = 0;
+}
+int Function(int num, fill_array func) {
+	return func (num);
+}
+int main(void) {
+	fill_array func = NULL;
+	int num;
+
+	printf("배열을 0부터 1씩 커지는 값으로 채울 때:\n");
+	for (int i = 0; i < 10; i++) {
+		func = increment_it;
+		num = Function(i, func);
+		printf("%d ", num);
+	}
+	printf("\n배열을 현재 원소보다 1만큼 큰 값으로 채울 때:\n");
+	for (int i = 0; i < 10; i++) {
+		func = increase_from_0;
+		num = Function(i, func);
+		printf("%d ", num);
+	}
+	printf("\n배열을 현재 원소의 제곱으로 채울 때:\n");
+	for (int i = 1; i <= 10; i++) {
+		func = squared;
+		num = Function(i, func);
+		printf("%d ", num);
+	}
+	printf("\n배열을 0으로 채울 때:\n");
+	for (int i = 0; i < 10; i++) {
+		func = fill_0;
+		num = Function(i, func);
+		printf("%d ", num);
+	}
+}
+```
+* 9번 문제
+>> 문자열 배열을 'qsort' 함수를 이용해 오름차순으로 정렬하는 프로그램
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int compare(const void* a, const void* b) {
+	return (strcmp((char*)a, (char*)b));
+}
+int main(void) {
+	char MOVIE[5][20] = {
+	{"Avengers"},
+	{"MI:Fallout"},
+	{"Ant-Man"},
+	{"Bohemian Rhapsody"},
+	{"Insidious"}
+	};
+	printf("<<정렬 전>>\n");
+	for (int i = 0; i < 5; i++) {
+		printf("%s\n", MOVIE[i]);
+	}
+	qsort((void*)MOVIE, 5, sizeof(MOVIE[0]), compare);
+	printf("\n<<정렬 후>>\n");
+	for (int i = 0; i < 5; i++) {
+		printf("%s\n", MOVIE[i]);
+	}
+}
+```
+* 10번 문제
+>> 문자열 배열을 오름차순으로 정리하고, 특정 문자열을 'bsearch'를 사용해 검색한 후 수정하는 프로그램
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int compare(const void* a, const void* b) {
+	return (strcmp((char*)a, (char*)b));
+}
+int main(void) {
+	char key_word[20];
+	char fixed_title[20];
+	char MOVIE[5][20] = {
+	{"Avengers"},
+	{"MI:Fallout"},
+	{"Ant-Man"},
+	{"Bohemian Rhapsody"},
+	{"Insidious"}
+	};
+	qsort((void*)MOVIE, 5, sizeof(MOVIE[0]), compare);
+	printf("<<영화 목록>>\n");
+	for (int i = 0; i < 5; i++) {
+		printf("%s\n", MOVIE[i]);
+	}
+	printf("제목? ");
+	scanf_s("%s", key_word, 20);
+	char* found = (char*)bsearch(key_word, MOVIE, 5, 20, compare);
+	getchar();
+	for (int i = 0; i < 5; i++) {
+		if (*found == *MOVIE[i]) {
+			printf("수정할 제목? ");
+			scanf_s("%s", MOVIE[i], 20);
+			goto A;
+		}
+	}
+	A:
+	printf("\n");
+	qsort((void*)MOVIE, 5, sizeof(MOVIE[0]), compare);
+	printf("<<영화 목록>>\n");
+	for (int i = 0; i < 5; i++) {
+		printf("%s\n", MOVIE[i]);
+	}
+}
+```

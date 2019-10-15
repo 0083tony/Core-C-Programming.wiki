@@ -294,3 +294,27 @@ int main(void) {
 	}
 }
 ```
+* 11번 문제
+>> 메인 함수의 문자열을 변경시키지 않기위해 동적 메모리를 할당하고, 전달받은 문자열을 합쳐서 리턴하는 함수 프로그램.
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+char* join_string(char* A, char* B) {
+	char* AB = NULL;
+	AB = (char*)malloc(sizeof(char) * 100);
+	if (AB == NULL)
+		return 0;
+	AB = strcat(A, B);
+	return AB;
+}
+int main(void) {
+	char A[100] = { "first string for join string function " };
+	char B[100] = { "second string for join string function " };
+	
+	printf("첫 번째 문자열? %s\n", A);
+	printf("두 번째 문자열? %s\n", B);
+	printf("%s", join_string(A, B));
+}
+```

@@ -390,7 +390,7 @@ int main(void) {
 	char tip[3][MAX] = {
 		"Live Photo의 스틸 이미지를 변경할 수 있습니다.",
 		"스크린 타임에서 iPhone의 하루 사용 시간을 확인할 수 있습니다.",
-		"C는 너무 재미가 없어요..빨리 Python 탈출합시다."
+		"C는 너무 재미가 없어요..빨리 Python으로 탈출합시다."
 	};
 	printf("엔터키를 누를 때마다 사용 팁을 보여줍니다.\n");
 	while (getchar() != EOF) {

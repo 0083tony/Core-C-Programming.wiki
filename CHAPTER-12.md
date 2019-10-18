@@ -439,6 +439,7 @@ int main(void) {
 		scanf("%d", &arr[2]);
 		arr[3] = (arr[0] * 4000) + (arr[1] * 4500) + (arr[2] * 5000);
 		printf("%-10s: %d\n", menu[3], arr[3]);
+		// arr[3]의 금액이 0일때 break해도 같은 결과
 		if ((arr[0] == 0) && (arr[1] == 0) && (arr[2] == 0))
 			break;
 		// receipt.txt 파일을 열고 주문받은 내용을 토대로 계산서 출력

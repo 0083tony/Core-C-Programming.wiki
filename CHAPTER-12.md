@@ -3,6 +3,7 @@
 >> 텍스트 파일의 이름을 입력받아 라인 번호와 함께 내용을 출력하는 프로그램
 ```
 README.txt
+
 This is text file for input test.
 This file contains multiple lines of text.
 The program displays the content of file with line number.
@@ -53,6 +54,7 @@ int main(void) {
 >> 텍스트 파일의 이름을 입력받아 모든 내용을 소문자로 변환해 출력하는 프로그램
 ```
 README.txt
+
 This is text file for input test.
 This file contains multiple lines of text.
 The program displays the content of file with line number.
@@ -98,6 +100,7 @@ the program displays the content of file with line number.
 >> 텍스트 파일의 이름을 입력받아 모든 내용을 출력하고 파일 내의 영문자의 갯수를 세서 출력하는 프로그램
 ```
 README.txt
+
 This is text file for input test.
 This file contains multiple lines of text.
 The program displays the content of file with line number.
@@ -158,4 +161,74 @@ This file contains multiple lines of text.
 The program displays the content of file with line number.
   A: 3  B: 1  C: 2  D: 1  E:13  F: 6  G: 1  H: 5  I:13  L: 8  M: 3
   N: 8  O: 6  P: 4  R: 4  S: 8  T:16  U: 3  W: 1  X: 2  Y: 1
+```
+* 4번 문제
+>> 아이디와 비밀번호가 저장된 텍스트 파일을 구조체에 저장해 로그인 프로그램을 구현
+```
+Password.txt
+
+admin abc123
+pizza beer
+coke pepsi
+Mac Ms
+```
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <string.h> // strcmp()함수
+#define SIZE 10
+struct Login {
+	char ID[SIZE];
+	char Password[SIZE];
+};
+int main(void) {
+	struct Login a[4];
+	char ID[SIZE];
+	char Password[SIZE];
+	FILE* fp;
+	fp = fopen("password.txt", "r");
+	// 텍스트에 저장된 정보를 구조체로 가져옴
+	for (int i = 0; i < 4; i++) {
+		fscanf(fp, "%s %s", &a[i].ID, &a[i].Password);
+	}
+	// 파일 닫기
+	fclose(fp);
+	for (;;) {
+		start:
+		printf("ID? ");
+		scanf("%s", ID);
+		// .을 입력하면 프로그램 종료
+		if (*ID == '.')
+			break;
+		for (int i = 0; i < 4; i++) {
+			// ID 비교
+			if (!strcmp(ID, a[i].ID)) {
+				getchar();
+				printf("Password? ");
+				scanf("%s", Password);
+				// Password 비교
+				if (!strcmp(Password, a[i].Password)) {
+					printf("Login Successful!\n");
+					goto start;
+				}
+				printf("Password Error!\n");
+				goto start;
+			}
+		}
+		printf("ID Error!\n");
+	}
+}
+```
+```
+[실행 결과]
+
+ID? hello?
+ID Error!
+ID? admin
+Password? 123123
+Password Error!
+ID? admin
+Password? abc123
+Login Successful!
+ID? .
 ```

@@ -41,6 +41,14 @@ int main(void) {
 	fclose(fp);
 }
 ```
+```
+[실행 결과]
+
+파일명? README.txt
+  1: This is text file for input test.
+  2: This file contains multiple lines of text.
+  3: The program displays the content of file with line number.
+```
 * 2번 문제
 >> 텍스트 파일의 이름을 입력받아 모든 내용을 소문자로 변환해 출력하는 프로그램
 ```
@@ -77,4 +85,12 @@ int  main(void) {
 	}
 	fclose(fp);
 }
+```
+```
+[실행 결과]
+
+파일명? README.txt
+this is text file for input test.
+this file contains multiple lines of text.
+the program displays the content of file with line number.
 ```

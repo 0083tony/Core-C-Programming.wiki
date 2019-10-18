@@ -369,7 +369,7 @@ int main(void) {
 	FILE* fp;
 	fp = fopen("receipt.txt", "w");
 	fputs("제품명		단가	수량	금액\n", fp);
-	fputs("--------------------------------------------------\n", fp);
+	fputs("-------------------------------------\n", fp);
 	// 주문 받은 수가 0인 메뉴는 출력하지 않음
 	if (arr[0] != 0)
 		fprintf(fp, "%-10s	%d	%4d	%4d\n", menu[0], price[0], arr[0], arr[0] * price[0]);
@@ -377,7 +377,7 @@ int main(void) {
 		fprintf(fp, "%-10s	%d	%4d	%4d\n", menu[1], price[1], arr[1], arr[1] * price[1]);
 	if (arr[2] != 0)
 		fprintf(fp, "%-10s	%d	%4d	%4d\n", menu[2], price[2], arr[2], arr[2] * price[2]);
-	fputs("--------------------------------------------------\n", fp);
+	fputs("-------------------------------------\n", fp);
 	fprintf(fp,"%-10s:%27d", menu[3], arr[3]);
 	fclose(fp);
 	return 0;

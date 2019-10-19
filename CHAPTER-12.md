@@ -555,7 +555,8 @@ int main(void) {
 ```
 * 9번 문제
 >> 텍스트와 키를 입력받아 시저 암호로 암호화한 후 텍스트 파일로 출력하는 프로그램
->> 시저 암호는 각 알파벳을 특정 갯수만큼 더하고 빼서 다른 알파벳으로 치환하는 간단한 방식이다.
+
+>> 시저 암호는 각 알파벳을 특정 갯수만큼 더하고 빼서 다른 알파벳으로 치환하는 간단한 암호화 방식이다.
 ```
 cipher.txt
 
@@ -609,5 +610,70 @@ int main(void) {
 
 암호 키? 3
 암호화할 텍스트?
+Fun Fun C Programming.
+```
+* 10번 문제
+>> 9번 문제에서 만든 시저 암호화된 파일을 복호화 시키는 프로그램
+```
+cipher.txt
+
+Ixq Ixq F Surjudpplqj.
+```
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <string.h>
+#define SIZE 100
+int main(void) {
+	char text_filename[SIZE];
+	char text_contents[SIZE];
+	int key;
+	FILE* fp;
+	// 파일 이름을 입력받고 불러옴
+	printf("복호화할 파일? ");
+	gets_s(text_filename, SIZE);
+	fp = fopen(text_filename, "r");
+	// 파일을 찾지 못하면 Error! 출력 후 종료
+	if (fp == NULL) {
+		printf("Error!\n");
+		return 1;
+	}
+	// 복호 키를 입력받음 
+	printf("복호 키? ");
+	scanf("%d", &key);
+	key = -key;
+	// text_contents[i]에 A(ASCII 65)를 빼서 A를 0으로 만들어 기준을 잡고 key의 값만큼 뺀다.
+	while (!feof(fp)) {
+		fgets(text_contents, SIZE, fp);
+		for (size_t i = 0; i < strlen(text_contents); i++) {
+			if (text_contents[i] >= 'A' && text_contents[i] <= 'Z') {
+				text_contents[i] -= 'A';
+				if (text_contents[i] + key < 0) {
+					text_contents[i] += 26;
+				}
+				// 알파벳은 26문자로 이루어져있기에 26보다 큰값을 버림
+				text_contents[i] = (text_contents[i] + key) % 26;
+				text_contents[i] += 'A';
+			}
+			if (text_contents[i] >= 'a' && text_contents[i] <= 'z') {
+				text_contents[i] -= 'a';
+				if (text_contents[i] + key < 0) {
+					text_contents[i] += 26;
+				}
+				text_contents[i] = (text_contents[i] + key) % 26;
+				text_contents[i] += 'a';
+			}
+		}
+	}
+	// 복호화한 암호를 출력하고 파일을 닫음
+	printf("%s\n", text_contents);
+	fclose(fp);
+}
+```
+```
+[실행 결과]
+
+복호화할 파일? cipher.txt
+복호 키? 3
 Fun Fun C Programming.
 ```

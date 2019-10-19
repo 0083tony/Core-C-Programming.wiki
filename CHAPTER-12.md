@@ -861,8 +861,8 @@ A.txt
 ```
 A.dat
 
-동일한 내용의 파일이지만 크기는 dat이 작으나
 열어볼 방법을 모르겠음..
+크기는 동일한 내용임에도 .dat이 작음
 ```
 ```
 #define _CRT_SECURE_NO_WARNINGS

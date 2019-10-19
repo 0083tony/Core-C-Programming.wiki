@@ -736,6 +736,7 @@ int main(void) {
 		}
 		printf("연락처를 찾을 수 없습니다.\n");
 	}
+	free(arr);
 }
 ```
 ```
@@ -827,6 +828,7 @@ int main(void) {
 		fprintf(fp, "%s %d\n", arr[i].name, arr[i].num);
 	}
 	fclose(fp);
+	free(arr);
 }
 ```
 ```

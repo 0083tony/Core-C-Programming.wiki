@@ -696,7 +696,7 @@ mycontact.txt
 #define SIZE 100
 struct CONTACT {
 	char name[SIZE];
-	int num;
+	unsigned int num;
 };
 int main(void) {
 	char text_filename[SIZE];

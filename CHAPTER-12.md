@@ -911,9 +911,9 @@ int main(void) {
 	}
 	// rand()함수로 0~99사이의 난수를 입력
 	for (int i = 0; i < num; i++) {
-		N[i] = rand() % 100;
-		fprintf(fp10, "%d\n", N[i]);
-		fprintf(fp2, "%02x\n", N[i]);
+		N[i] = rand();
+		fprintf(fp10, "%d", N[i]);
+		fprintf(fp2, "%02x", N[i]);
 	}
 	// 확장자 지우기
 	char* ptr2 = strtok(name, ".");

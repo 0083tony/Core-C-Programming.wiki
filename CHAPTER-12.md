@@ -19,6 +19,7 @@ int main(void) {
 	char text_contents[SIZE];
 	int count = 1; // 라인 번호
 	FILE* fp;
+	// 파일 이름을 입력받아 읽기 전용으로 파일 불러옴
 	printf("파일명? ");
 	gets_s(text_filename, SIZE);
 	fp = fopen(text_filename, "r");
@@ -69,6 +70,7 @@ int  main(void) {
 	char text_contents[SIZE];
 	FILE* fp;
 	printf("파일명? ");
+	// 파일 이름을 입력받아 읽기 전용으로 파일 불러옴
 	gets_s(text_filename, SIZE);
 	fp = fopen(text_filename, "r");
 	// 파일 이름이 일치하지 않으면 Error! 출력 후 종료
@@ -116,6 +118,7 @@ int main(void) {
 	
 	FILE* fp;
 	printf("파일명? ");
+	// 파일 이름을 입력받아 읽기 전용으로 파일 불러옴
 	gets_s(text_filename, SIZE);
 	fp = fopen(text_filename, "r");
 	// 파일을 찾지 못하면 Error! 출력 후 종료
@@ -186,6 +189,7 @@ int main(void) {
 	char ID[SIZE];
 	char Password[SIZE];
 	FILE* fp;
+	// 파일을 읽기 전용으로 불러옴
 	fp = fopen("password.txt", "r");
 	// 텍스트에 저장된 정보를 구조체로 가져옴
 	for (int i = 0; i < 4; i++) {
@@ -258,6 +262,7 @@ int main(void) {
 	char yesno;
 	int count = 4;
 	FILE* fp;
+	// 파일을 읽기 전용으로 불러옴
 	fp = fopen("password.txt", "r");
 	// 텍스트에 저장된 정보를 구조체로 가져옴
 	for (int i = 0; i < 4; i++) {

@@ -26,6 +26,8 @@ int main(void) {
 }
 ```
 ```
+[실행 결과]
+
 low and high byte? 0x12 0x34
 WORD data: 1234
 low and high byte? 0x56 0x78

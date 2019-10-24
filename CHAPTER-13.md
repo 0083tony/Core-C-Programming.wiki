@@ -151,3 +151,27 @@ int main(void) {
 도형의 종류(1.직사각형  2.원  0.종료)? 0
 프로그램을 종료합니다.
 ```
+* 5번 문제
+>> RGB 값을 입력받아서 각각의 Red, Green, Blue의 값을 추출하는 함수 프로그램
+```
+typedef unsigned char BYTE;
+#define _CRT_SECURE_NO_WARNINGS
+// 쉬프트 연산으로 RGB값 추출
+#define GET_RED(color) (BYTE)((color)>>16)
+#define GET_GREEN(color) (BYTE)((color)>>8)
+#define GET_BLUE(color) (BYTE)(color)
+#include <stdio.h>
+int main(void) {
+	int color;
+
+	printf("RGB 색상(0x123456으로 입력)? ");
+	scanf("%i", &color);
+	printf("RGB %X의 Red: %d, Green: %d, Blue: %d\n", color, GET_RED(color), GET_GREEN(color), GET_BLUE(color));
+}
+```
+```
+[실행 결과]
+
+RGB 색상(0x123456으로 입력)? 0xff0080
+RGB FF0080의 Red: 255, Green: 0, Blue: 128
+```

@@ -513,7 +513,7 @@ void is_same_date(struct DATE hld, struct DATE input) {
 }
 
 int main(void) {
-	struct DATE hld[2] = { 2019,1,1 };
+	struct DATE hld[2] = { 2019,1,1 }; // 공휴일 설정
 	struct DATE input;
 	struct DATE ti;
 

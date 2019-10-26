@@ -370,7 +370,7 @@ int main(void) {
 * 10번 문제
 >> 9번 문제의 프로그램을 분할 컴파일
 ```
-[myheader]
+[myheader.h]
 
 #pragma once
 

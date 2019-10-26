@@ -306,3 +306,64 @@ C:\Users\0083t>source\repos\p770-8\Debug\p770-8.exe C:\Users\0083t\source\repos\
   2: This file contains multiple lines of text.
   3: The program displays the content of file with line number.
 ```
+* 9번 문제
+>> 두 점의 좌표를 입력받고 두 점사이의 거리를 구하며 조건부 컴파일을 이용해 실수형 좌표와 정수형 좌표를 입력 가능한 프로그램
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <math.h> // pow() 지수 함수, sqrt() 루트 함수
+
+struct POINT {
+	double x;
+	double y;
+};
+// KEY의 값이 0일 경우에는 정수형 좌표 나머지는 실수형 좌표
+#define KEY 1
+
+void print_point(void) {
+	printf("점의 좌표? ");
+}
+double set_point(double* x, double* y) {
+	return scanf("%lf %lf", x, y);
+}
+double get_length(double x1, double y1, double x2, double y2) {
+	// 좌표평면 위의 두 점사이의 거리는 (xy3)^2 = (xy1)^2 + (xy2)^2
+	return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+}
+int main(void) {
+	struct POINT P[2] = {};
+
+#if(KEY == 0)
+
+	for (int i = 0; i < 2; i++) {
+		print_point();
+		set_point(&P[i].x, &P[i].y);
+	}
+
+	printf("(%.0f,%.0f)과 (%.0f,%.0f)사이의 거리: %f", P[0].x, P[0].y, P[1].x, P[1].y, get_length(P[0].x, P[0].y, P[1].x, P[1].y));
+#else
+
+	for (int i = 0; i < 2; i++) {
+		print_point();
+		set_point(&P[i].x, &P[i].y);
+	}
+
+	printf("(%.2f,%.2f)과 (%.2f,%.2f)사이의 거리: %f", P[0].x, P[0].y, P[1].x, P[1].y, get_length(P[0].x, P[0].y, P[1].x, P[1].y));
+#endif
+	return 0;
+}
+```
+```
+[정수형 좌표 실행 결과]
+
+점의 좌표? 3 4
+점의 좌표? 0 0
+(3,4)과 (0,0)사이의 거리: 5.000000
+```
+```
+[실수형 좌표 실행 결과]
+
+점의 좌표? 2.1 3.4
+점의 좌표? 0.1 4.5
+(2.10,3.40)과 (0.10,4.50)사이의 거리: 2.282542
+```

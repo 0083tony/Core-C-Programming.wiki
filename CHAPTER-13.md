@@ -307,7 +307,7 @@ C:\Users\0083t>source\repos\p770-8\Debug\p770-8.exe C:\Users\0083t\source\repos\
   3: The program displays the content of file with line number.
 ```
 * 9번 문제
->> 두 점의 좌표를 입력받고 두 점사이의 거리를 구하며 조건부 컴파일을 이용해 실수형 좌표와 정수형 좌표를 입력 가능한 프로그램
+>> 두 점의 좌표를 입력받아 두 점사이의 거리를 구하고 조건부 컴파일을 이용해 실수형 좌표와 정수형 좌표를 입력 가능한 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>

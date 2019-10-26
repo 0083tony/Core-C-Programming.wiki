@@ -252,6 +252,57 @@ int main(int argc, char* argv[]) {
 ```
 [실행 결과]
 
-C:\Users\0083>C:\Users\0083\source\repos\Project\Debug\000.exe 50 + 5
+C:\Users\0083\source\repos\Project\Debug\000.exe 50 + 5
 50 + 5 = 55
+```
+* 8번 문제
+>> 명령행 인자를 사용해 텍스트 파일의 내용을 줄 번호와 함께 출력하는 프로그램
+```
+README.txt
+
+This is text file for input test.
+This file contains multiple lines of text.
+The program displays the content of file with line number.
+```
+```
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <string.h>// strlen() 함수
+#include <stdlib.h>// Argc,Argv
+#define SIZE 300
+
+int main(int argc, char** argv) {
+	const char* text_filename = argv[1];
+	char text_contents[SIZE];
+	int count = 1;
+
+	FILE* fp = fopen(text_filename, "rt");
+
+	// 파일을 찾지못하면 파일을 닫고 종료
+	if (fp == NULL) {
+		printf("Not Found Error! %s\n", argv[1]);
+		exit(1);
+	}
+
+	while (!feof(fp)) {
+		// fgets함수는 개행문자(\n)까지 받는다 그러므로 개행문자를 NUL(\0)로 변경
+		fgets(text_contents, SIZE, fp);
+		if (text_contents[strlen(text_contents) - 1] == '\n')
+			text_contents[strlen(text_contents) - 1] = '\0';
+		printf("%3d: ", count); // 라인 번호 출력;
+		puts(text_contents);
+		count++;
+	}
+	fclose(fp);
+}
+```
+```
+[실행 결과]
+(문서가 저장된 위치를 입력해야 한다.)
+
+C:\Users\0083\source\repos\p770-8\Debug\p770-8.exe C:\Users\0083\source\repos\p770-8\Debug\README.txt
+
+  1: This is text file for input test.
+  2: This file contains multiple lines of text.
+  3: The program displays the content of file with line number.
 ```

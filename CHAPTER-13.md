@@ -300,7 +300,7 @@ int main(int argc, char** argv) {
 [실행 결과]
 (문서가 저장된 위치를 입력해야 한다.)
 
-C:\Users\0083\source\repos\p770-8\Debug\p770-8.exe C:\Users\0083\source\repos\p770-8\Debug\README.txt
+C:\Users\0083\source\repos\p770-8\Debug\p770-8.exe C:\Users\0083\source\repos\p770-8\README.txt
 
   1: This is text file for input test.
   2: This file contains multiple lines of text.

@@ -217,7 +217,7 @@ RGB FF0080의 보색: 00FF7F
 #include <stdlib.h>// Argc, Argv, atoi()함수
 int main(int argc, char* argv[]) {
 	char ch = *argv[2];
-	// 문자형을 정수형으로 변환 argv[0] = NUL
+	// 문자형을 정수형으로 변환 argv[0] = C:\User\0083>C:\Users\0083\source\repos\Project\Debug\000.exe
 	int num1 = atoi(argv[1]);
 	int num2 = atoi(argv[3]);
 
@@ -252,6 +252,6 @@ int main(int argc, char* argv[]) {
 ```
 [실행 결과]
 
-C:\Users\0083>C:\Users\0083\source\repos\Project\Debug\Project.exe 50 + 5
+C:\Users\0083>C:\Users\0083\source\repos\Project\Debug\000.exe 50 + 5
 50 + 5 = 55
 ```

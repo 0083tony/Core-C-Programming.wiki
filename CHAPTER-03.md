@@ -4,16 +4,16 @@
 ```
 #include<stdio.h>
 int main(void) {
-	int a, b, c;
+	int i;
 
 	printf("한 변의 길이 ?");
-	scanf_s("%d", &a);
+	scanf_s("%d", &i);
 
-	b = a * a;
-	c = 4 * a;
+	// printf문 안에서 연산 가능
+	printf("정사각형의 넓이: %d\n", i * i);
+	printf("정사각형의 둘레:%d ", i * 4);
 
-	printf("정사각형의 넓이: %d\n", b);
-	printf("정사각형의 둘레:%d ", c);
+	return 0;
 }
 ```
 * 2번 문제
@@ -28,14 +28,17 @@ int main(void) {
 	printf("세로의 길이? \n");
 	scanf_s("%d", &b);
 
+	// printf문 안에서 연산 가능
 	printf("직사각형의 넓이:  %d\n", a * b);
 	printf("직사각형의 둘레:  %d\n", 2 * (a + b));
+
+	return 0;
 }
 ```
 * 3번 문제
 >> 위치 에너지를 구하는 프로그램
 ```
-#include<stdio.h>
+##include<stdio.h>
 int main(void) {
 	float a, b;
 
@@ -44,7 +47,10 @@ int main(void) {
 	printf("높이(m)? ");
 	scanf_s("%f", &b);
 
+	// printf문 안에서 연산 가능
 	printf("위치에너지: %f J", 9.8 * a * b);
+
+	return 0;
 }
 ```
 * 4번 문제
@@ -59,7 +65,10 @@ int main(void) {
 	printf("높이(m)? ");
 	scanf_s("%f", &b);
 
+	// printf문 안에서 연산 가능, %.2f == 소수점 둘째 자리에서 반올림
 	printf("일의 양: %.2f J", a * b);
+
+	return 0;
 }
 ```
 * 5번 문제
@@ -72,7 +81,10 @@ int main(void) {
 	printf("길이(inch)? ");
 	scanf_s("%f", &a);
 
+	// printf문 안에서 연산 가능
 	printf("%f inch = %f cm", a, 2.54 * a);
+
+	return 0;
 }
 ```
 * 6번 문제
@@ -85,7 +97,10 @@ int main(void) {
 	printf("아파트의 면적(제곱미터)? ");
 	scanf_s("%f", &a);
 
+	// pritnf문 안에서 연산 가능, %.2f == 소수점 둘째 자리에서 반올림
 	printf("%.2f 제곱미터 = %.2f 평", a, 0.3025 * a);
+
+	return 0;
 }
 ```
 * 7번 문제
@@ -97,8 +112,12 @@ int main(void) {
 
 	printf("실수? ");
 	scanf_s("%f", &a);
+
+	// %e == 지수 표기법 출력
 	printf("제곱: %e\n", a * a);
 	printf("세제곱: %e\n", a * a * a);
+
+	return 0;
 }
 ```
 * 8번 문제
@@ -110,7 +129,11 @@ int main(void) {
 
 	printf("길이(yd)? ");
 	scanf_s("%f", &a);
+
+	// %.0f == 소수점 표기 x
 	printf("%.0f yd = %f m", a, 0.9144 * a);
+
+	return 0;
 }
 ```
 * 9번 문제
@@ -119,9 +142,14 @@ int main(void) {
 #include<stdio.h>
 int main(void) {
 	float a;
+
 	printf("무게(1d)? ");
 	scanf_s("%f", &a);
+
+	// %.0f == 소수점 표기x
 	printf("%.0f ld = %f kg", a, 0.45359237 * a);
+
+	return 0;
 }
 ```
 * 10번 문제
@@ -130,11 +158,17 @@ int main(void) {
 #include<stdio.h>
 int main(void) {
 	float a, b;
+
 	printf("USD? ");
 	scanf_s("%f", &a);
+
 	printf("원/달러 환율? ");
 	scanf_s("%f", &b);
+
+	// %.2f == 소수점 둘째 자리까지 출력
 	printf("USD %.2f = KRW %.2f", a, a * b);
+
+	return 0;
 }
 ```
 * 11번 문제
@@ -143,10 +177,16 @@ int main(void) {
 #include<stdio.h>
 int main(void) {
 	float a, b;
+
 	printf("KRW? ");
 	scanf_s("%f", &a);
+
 	printf("원/달러 환율? ");
 	scanf_s("%f", &b);
+
+	// %.0f == 소수점 0번 자리 까지 출력, %.2f == 소수점 둘째 자리까지 출력
 	printf("KRW %.0f = USD %.2f", a, a / b);
+
+	return 0;
 }
 ```

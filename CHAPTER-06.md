@@ -3,26 +3,29 @@
 >> 직사각형의 둘레를 구하는 함수
 ```
 #include<stdio.h>
-int get_perimeter(int a,int b) {
-
-	a = (a + b) * 2;
-	return a;
+int get_perimeter(int a, int b) {
+	// 직사각형의 둘레 = (가로 + 세로) * 2
+	return (a + b) * 2;
 }
 int main(void) {
 	int a, b;
-	
+
 	printf("가로? ");
 	scanf_s("%d", &a);
 	printf("세로? ");
 	scanf_s("%d", &b);
 
 	printf("직사각형의 둘레: %d", get_perimeter(a, b));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+가로? 10
+세로? 20
+직사각형의 둘레: 60
 ```
 * 2번 문제
 >> 정사각형의 넓이를 구하는 함수

@@ -21,6 +21,11 @@ int main(void) {
 	printf("공백 문자의 개수: %d", a);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 2번 문제
 ```
 #include<stdio.h>
@@ -48,6 +53,11 @@ int main(void) {
 	printf("공백 문자 제거후: %s", str);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 3번 문제
 ```
 #include<stdio.h>
@@ -72,6 +82,11 @@ int main(void) {
 	}
 	printf("변환 후: %s", str);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 4번 문제
 ```
@@ -99,6 +114,11 @@ int main(void) {
 	reverse_string(str, n);
 	printf("변환 후: %s", str);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 5번 문제
 ```
@@ -134,6 +154,11 @@ int main(void) {
 	}else
 		printf("%s와 %s가 같습니다.\n", a, b);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 6번 문제
 ```
@@ -180,6 +205,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 7번 문제
 ```
 #include<stdio.h>
@@ -212,6 +242,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 8번 문제
 ```
 #include<stdio.h>
@@ -242,6 +277,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 9번 문제
 ```
 #define _CRT_SECURE_NO_WARNINGS // stract 경고로 컴파일에러 방지
@@ -265,6 +305,11 @@ int main(void) {
 
 	printf("전체 파일명:  %s", name);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 10번 문제
 ```
@@ -300,6 +345,11 @@ int main(void) {
 	
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 11번 문제
 ```
 #define _CRT_SECURE_NO_WARNINGS 
@@ -332,6 +382,11 @@ int main(void) {
 		count++;
 	}
 }
+
+```
+```
+[실행 결과]
+
 
 ```
 * 12번 문제
@@ -376,6 +431,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 13번 문제
 ```
 #define _CRT_SECURE_NO_WARNINGS 
@@ -398,6 +458,11 @@ int main(void) {
 		printf("%s\n", tip[a]);
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 14번 문제
 ```
@@ -432,6 +497,11 @@ int main(void) {
 }
 
 ```
+```
+[실행 결과]
+
+
+```
 * 15번 문제
 ```
 #define _CRT_SECURE_NO_WARNINGS 
@@ -462,6 +532,11 @@ int main(void) {
 	time_to_string(time, a, h, m, s);
 	printf("%s", time);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 16번 문제
 ```
@@ -521,6 +596,11 @@ int main(void) {
 		
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 17번 문제
 ```
 #define _CRT_SECURE_NO_WARNINGS 
@@ -572,4 +652,9 @@ int main(void) {
 		if (a == 0)break;
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```

@@ -32,60 +32,62 @@ int main(void) {
 ```
 #include<stdio.h>
 float get_area_of_squarer(float a) {
-
-	a = a * a;
-	return a;
+	// 정사각형의 면적 = 한변의 길이 * 한변의 길이
+	return a * a;
 }
 int main(void) {
 	float a;
-	
+
 	printf("한 변의 길이? ");
 	scanf_s("%f", &a);
-	
 
 	printf("정사각형의 면적: %f", get_area_of_squarer(a));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+한 변의 길이? 3.5
+정사각형의 면적: 12.250000
 ```
 * 3번 문제
 >> 두 점 사이의 직선 거리를 구하는 함수
 ```
 #include<stdio.h>
-#include<math.h>
-double distance(int a, int b, int c, int d){
-	float dis = 0;
-	
-	dis = sqrt(pow(c - a, 2) + pow(d - b, 2));
-	return dis;
+#include<math.h> // sqrt(), pow()함수
+double distance(int a, int b, int c, int d) {
+	// sqrt() == 루트, pow() == 거듭제곱
+	return sqrt(pow(c - a, 2) + pow(d - b, 2));
 }
 int main(void) {
 	int a, b, c, d;
-	
+
 	printf("직선의 시작점 좌표? ");
 	scanf_s("%d %d", &a, &b);
 	printf("직선의 끝점 좌표? ");
 	scanf_s("%d %d", &c, &d);
 
 	printf("(%d,%d)~(%d,%d) 직선의 길이: %f", a, b, c, d, distance(a, b, c, d));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+직선의 시작점 좌표? 0 0
+직선의 끝점 좌표? 3 4
+(0,0)~(3,4) 직선의 길이: 5.000000
 ```
 * 4번 문제
 >> 제품의 가격과 한인율을 인자로 받아서 할인가를 리턴하는 함수
 ```
 #include<stdio.h>
-int discount_price(int a,int b) {
-	
-	b = (1 - (0.01 * a)) * b;
-	return b;
+int discount_price(int a, int b) {
+
+	return (1 - (0.01 * a)) * b;
 }
 int main(void) {
 	int a, b;
@@ -93,20 +95,29 @@ int main(void) {
 	printf("할인율(%%)? ");
 	scanf_s("%d", &a);
 
+	// 무한루프 for(;;) == while(1)
 	for (;;) {
 		printf("제품의 가격? ");
 		scanf_s("%d", &b);
 		printf("할인가: %d원\n", discount_price(a, b));
+		// b == 0 무한루프 탈출
 		if (b == 0) {
 			break;
 		}
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+할인율(%)? 20
+제품의 가격? 5000
+할인가: 4000원
+제품의 가격? 2000
+할인가: 1600원
+제품의 가격? 0
+할인가: 0원
 ```
 * 5번 문제
 >> 전달받은 정수가 짝수인지 홀수인지 검사하는 함수
@@ -115,6 +126,7 @@ int main(void) {
 int is_even(int a) {
 	int even = 0;
 
+	// 2로 나눈 나머지가 0 == 짝수
 	if (a % 2 == 0) {
 		even++;
 	}
@@ -123,6 +135,7 @@ int is_even(int a) {
 int is_odd(int a) {
 	int odd = 0;
 
+	// 2로 나눈 나머지가 1 == 홀수
 	if (a % 2 == 1) {
 		odd++;
 	}
@@ -135,6 +148,7 @@ int main(void) {
 
 	printf("정수를 빈칸으로 구분해서 입력하세요.(마지막에 0 입력)\n");
 
+	// 무한루프 for(;;) == while(1)
 	for (;;) {
 		scanf_s("%d", &a);
 
@@ -144,16 +158,22 @@ int main(void) {
 		else {
 			even++;
 		}
+		// 0을 입력하면 짝수와 홀수의 갯수를 출력하고 무한루프 탈출
 		if (a == 0) {
+			// 마지막에 입력되는 0은 짝수로 입력된다 그러므로 even - 1
 			printf("입력받은 정수 중 짝수는 %d개, 홀수는 %d개입니다.", even - 1, odd);
+			break;
 		}
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+정수를 빈칸으로 구분해서 입력하세요.(마지막에 0 입력)
+12 24 21 42 71 37 100 211 113 0
+입력받은 정수 중 짝수는 4개, 홀수는 5개입니다.
 ```
 * 6번 문제
 >> 메뉴를 출력하고 선택된 메뉴 항목의 번호를 출력하는 함수

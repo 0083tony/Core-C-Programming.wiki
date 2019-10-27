@@ -442,7 +442,7 @@ int main(void) {
 		b = 0;
 	}
 
-	// 비트 연산 or, 쉬프트
+	// 비트 연산 or, 쉬프트 연산 <<
 	color = color | (r << 16);
 	color = color | (g << 8);
 	color = color | b;

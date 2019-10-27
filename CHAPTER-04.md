@@ -12,6 +12,8 @@ int main(void) {
 	scanf_s("%f", &b);
 
 	printf("운동에너지: %.2f J", a / 2 * b * b);
+
+	return 0;
 }
 ```
 * 2번 문제
@@ -25,6 +27,8 @@ int main(void) {
 	scanf_s("%f", &a);
 
 	printf("%.2f F = %.2f C", a, (a - 32) * 5 / 9);
+
+	return 0;
 }
 ```
 * 3번 문제
@@ -39,7 +43,9 @@ int main(void) {
 	printf("부피(세제곱센티미터)? ");
 	scanf_s("%f", &b);
 
-	printf("밀도: %f", a / b);	
+	printf("밀도: %f", a / b);
+
+	return 0;
 }
 ```
 * 4번 문제
@@ -54,7 +60,10 @@ int main(void) {
 	printf("용질(g)? ");
 	scanf_s("%f", &b);
 
+	// %를 출력하기 위해서는 %%를 사용해야한다.
 	printf("농도: %.2f %%", b / (a + b) * 100);
+	
+	return 0;
 }
 ```
 * 5번 문제
@@ -70,6 +79,8 @@ int main(void) {
 	scanf_s("%f", &b);
 
 	printf("원기둥의 부피: %f", 3.141592 * a * a * b);
+
+	return 0;
 }
 ```
 * 6번 문제
@@ -85,39 +96,49 @@ int main(void) {
 	scanf_s("%f %f", &c, &d);
 
 	printf("직선의 기울기: %f", (d - b) / (c - a));
+
+	return 0;
 }
 ```
 * 7번 문제
 >> 직각 삼각형에서 직각을 낀 두 변 a, b의 길이를 입력받아 빗변의 길이를 구하는 프로그램
 ```
-#include<math.h>
 #include<stdio.h>
+#include<math.h> // sqrt()함수
 int main(void) {
-	float a, b;
+	double a, b;
 
 	printf("및변? ");
-	scanf_s("%f", &a);
+	scanf_s("%lf", &a);
 	printf("높이? ");
-	scanf_s("%f", &b);
+	scanf_s("%lf", &b);
 
-	printf("빗변의 길이: %f", sqrt(a * a + b * b));
+	// sqrt() == 루트 연산
+	printf("빗변의 길이: %lf", sqrt(a * a + b * b));
+
+	return 0;
 }
 ```
 * 8번 문제
 >> 반지름의 길이를 입력받아 구의 부피를 구하는 프로그램
 ```
-#include<math.h>
 #include<stdio.h>
+#include<math.h> //pow()함수
+// PI값을 정의
 #define PI 3.141592
+
 int main(void) {
 	double a, b;
 
 	printf("반지름의 길이? ");
 	scanf_s("%lf", &a);
 
+	// base^n 을 계산하는 함수
 	b = pow(a, 3);
-	
+
 	printf("구의 부피: %lf", 4 * PI * b / 3);
+
+	return 0;
 }
 ```
 * 9번 문제
@@ -136,6 +157,20 @@ int main(void) {
 	m = m % 60;
 
 	printf("재생시간은 %d시간 %d분 %d초입니다.", h, m, s);
+
+	/*
+	if문을 사용해 변형 가능
+	if(h == 0 && m != 0) {
+		printf("재생시간은 %d분 %d초입니다.", m, s);
+	}
+	if (h == 0 && m == 0) {
+		printf("재생시간은 %d초입니다.", s);
+	}
+	if (h != 0) {
+		printf("재생시간은 %d시간 %d분 %d초입니다.", h, m, s);
+	}*/
+
+	return 0;
 }
 ```
 * 10번 문제
@@ -149,6 +184,12 @@ int main(void) {
 	printf("비행 소요시간(시간)? ");
 	scanf_s("%f", &a);
 
+	day = a / 24;
+	hour = a - day * 24;
+	min = (a - (int)a) * 60;
+	printf("비행 소요시간은 %d일 %d시간 %d분 입니다.", day, hour, min);
+
+	/*제어문 사용
 	if (a >= 24) {
 		day = a / 24;
 		hour = a - day * 24;
@@ -159,7 +200,8 @@ int main(void) {
 		hour = a;
 		min = (a - (int)a) * 60;
 		printf("비행 소요시간은 %d시간 %d분 입니다.", hour, min);
-	}
+	}*/
+	return 0;
 }
 ```
 * 11번 문제
@@ -173,6 +215,8 @@ int main(void) {
 	scanf_s("%f", &a);
 	printf("할인율(%%)? ");
 	scanf_s("%f", &b);
+
+	/*제어문 사용
 	if (b > 100 || b < 0) {
 		printf("할인율은 0보다 작거나 100보다 클 수 없다.");
 		return 0;
@@ -180,8 +224,10 @@ int main(void) {
 	if (a < 0) {
 		printf("물건의 값은 0보다 작을 수 없다.");
 		return 0;
-	}
+	}*/
 	printf("할인가: %.0f원 (%.0f원 할인)", a - a * (b / 100), a * (b / 100));
+
+	return 0;
 }
 ```
 * 12번 문제
@@ -197,20 +243,23 @@ int main(void) {
 	printf("예상 속력(km/h)? ");
 	scanf_s("%f", &b);
 
+	// 입력받은 실수를 정수형으로 변환
 	min = int(a / b * 60);
 
 	printf("도착까지 예상 소요 시간은 %d분입니다.", min);
+
+	return 0;
 }
 ```
 * 13번 문제
 >> 직선의 시작점의 좌표 (x1, y1)과 끝점의 좌표(x2, y2)를 입력받아 두 점을 연결하는 직선의 길이를 구하는 프로그램
 ```
 #include<stdio.h>
-#include<math.h>
+#include<math.h> // sqrt()함수
 int main(void) {
 	int a, b, c, d;
 	int x, y;
-	
+
 	printf("직선의 시작점 (x1, y1)");
 	scanf_s("%d %d", &a, &b);
 	printf("직선의 끝점 (x2, y2)");
@@ -219,7 +268,10 @@ int main(void) {
 	x = a - c;
 	y = b - d;
 
+	// sqrt() == 루트 연산
 	printf("직선의 길이: %f", sqrt((x * x) + (y * y)));
+
+	return 0;
 }
 ```
 * 14번 문제
@@ -235,6 +287,8 @@ int main(void) {
 	scanf_s("%d", &b);
 
 	printf("전기요금: %d원", a + b * 190);
+
+	return 0;
 }
 ```
 * 15번 문제
@@ -250,11 +304,13 @@ int main(void) {
 	scanf_s("%lf", &b);
 
 	printf("달러 살 때 환율은 %lf입니다.", a + (a * 0.0175 * (1 - (0.01 * b))));
-	
+
 	printf("\n구입할 달러(USD)? ");
-	
+
 	scanf_s("%lf", &c);
 	printf("USD %.2lf 살 때 ==> KRW %.2lf", c, c * (a + (a * 0.0175 * (1 - (0.01 * b)))));
+
+	return 0;
 }
 ```
 * 16번 문제
@@ -272,6 +328,7 @@ int main(void) {
 	printf("blue? ");
 	scanf_s("%d", &b);
 
+	// 255보다 큰 값 == 오버플로우
 	if (r > 255) {
 		r = 0;
 	}
@@ -281,11 +338,16 @@ int main(void) {
 	if (b > 255) {
 		b = 0;
 	}
-	color = color | (b << 16);
-	color = color | (g << 8);
-	color = color | r;
 
-	printf("RGB 트루컬러: %06x", color);
+	// 비트 연산 or, 쉬프트
+	color = color | (r << 16);
+	color = color | (g << 8);
+	color = color | b;
+
+	// %06X == 값이 0이어도 000000으로 출력
+	printf("RGB 트루컬러: %06X", color);
+
+	return 0;
 }
 ```
 * 17번 문제
@@ -295,9 +357,12 @@ int main(void) {
 int main(void) {
 	unsigned short a = 2;
 
+	// 쉬프트 연산으로 값을 구한다.
 	printf("07번 비트만 1인 값: %08x %d\n", a << 6, a << 6);
 	printf("15번 비트만 1인 값: %08x %d\n", a << 14, a << 14);
 	printf("23번 비트만 1인 값: %08x %d\n", a << 22, a << 22);
 	printf("31번 비트만 1인 값: %08x %d\n", a << 30, a << 30);
+
+	return 0;
 }
 ```

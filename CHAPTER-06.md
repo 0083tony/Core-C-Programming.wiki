@@ -350,12 +350,15 @@ RGB FF0080의 보색: 00FF7F
 * 10번 문제
 >> rand 함수를 이용해 0 ~ 99 범위의 임의의 정수 10개를 출력하고 그 합계를 출력
 ```
-#include<stdio.h>
-#include<stdlib.h>
+#include <stdio.h>
+#include <stdlib.h> //rand() 함수
+#include <time.h> //time() 함수
 int random(int add) {
 	int random = 0;
+	srand(time(NULL)); // 매 출력마다 다른 변수를 얻음
 
 	for (int i = 0; i < 10; i++) {
+		// rand() % 100 == 0~99 사이의 랜덤 정수
 		random = rand() % 100;
 		printf("%5d", random);
 		add = random + add;
@@ -367,12 +370,16 @@ int main(void) {
 
 	printf("0 ~ 99사이의 임의의 정수를 10개 생성해서 합계를 구합니다.\n");
 	printf("\n합계: %d", random(add));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+0 ~ 99사이의 임의의 정수를 10개 생성해서 합계를 구합니다.
+   25   67   63    3    6   69   81   25   27   30
+합계: 396
 ```
 * 11번 문제
 >> 연산자 2개, 피연산자를 인자로 받아 사칙연산을 수행하는 함수

@@ -178,37 +178,47 @@ int main(void) {
 * 6번 문제
 >> 메뉴를 출력하고 선택된 메뉴 항목의 번호를 출력하는 함수
 ```
+#define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
-int choose_menu(int a) {
+int choose_menu(void) {
+	int a;
+
+	printf("[1. 파일 열기  2.파일 저장  3.인쇄  0.종료] ");
+	scanf("%d", &a);
 	
-		if (a == 1) {
-			printf("파일 열기를 수행합니다.\n");
-		}
-		if (a == 2) {
-			printf("파일 저장을 수행합니다.\n");
-		}
-		if (a == 3) {
-			printf("인쇄를 수행합니다.\n");
-		}
-		return 0;
+	// 입력 받은 a를 리턴
+	return a;
 }
 int main(void) {
-	int a;
-	
+
 	for (;;) {
-		printf("[1. 파일 열기  2.파일 저장  3.인쇄  0.종료] ");
-		scanf_s("%d", &a);
-		choose_menu(a); 
-		if (a == 0) {
+		// choose_menu()함수의 리턴값으로 수행할 내용이 정해짐
+		switch (choose_menu()) {
+		case 1:
+			printf("파일 열기를 수행합니다.\n");
 			break;
+		case 2:
+			printf("파일 저장을 수행합니다.\n");
+			break;
+		case 3:
+			printf("인쇄를 수행합니다.\n");
+			break;
+		case 0:
+			return 0;
 		}
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+[1. 파일 열기  2.파일 저장  3.인쇄  0.종료] 1
+파일 열기를 수행합니다.
+[1. 파일 열기  2.파일 저장  3.인쇄  0.종료] 2
+파일 저장을 수행합니다.
+[1. 파일 열기  2.파일 저장  3.인쇄  0.종료] 5
+[1. 파일 열기  2.파일 저장  3.인쇄  0.종료] 0
 ```
 * 7번 문제
 >> 정수가 소수인지 검사하는 함수

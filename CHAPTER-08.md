@@ -12,6 +12,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 2번 문제
 ```
 #include<stdio.h>
@@ -24,6 +29,11 @@ int main(void) {
 		printf("%6.2f", *p);
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 3번 문제
 ```
@@ -45,6 +55,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 4번 문제
 ```
 #include<stdio.h>
@@ -61,6 +76,11 @@ int main(void) {
 	}
 	printf("\n평균: %f", avg / 10);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 5번 문제
 ```
@@ -83,6 +103,11 @@ int main(void) {
 		*p = *p + b;
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 6번 문제
 ```
@@ -112,6 +137,11 @@ int main(void) {
 	get_min_max(arr);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 7번 문제
 ```
 #include<stdio.h>
@@ -135,6 +165,11 @@ int main(void) {
 	reverse_array(arr);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 8번 문제
 ```
 #include<stdio.h>
@@ -154,6 +189,11 @@ int main(void) {
 		printf("%d ", *arr);
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 9번 문제
 ```
@@ -176,6 +216,11 @@ int main(void) {
 	
 	fill_array_2D(arr, &a);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 10번 문제
 ```
@@ -210,6 +255,11 @@ int main(void) {
 	add_matrix(arr, brr);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 11번 문제
 ```
 #include<stdio.h>
@@ -231,6 +281,11 @@ int main(void) {
 
 	get_rect_info(&a, &b);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 12번 문제
 ```
@@ -261,6 +316,11 @@ int main(void) {
 	scanf_s("%d", &a);
 	find_all_in_array(arr, a);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 13번 문제
 ```
@@ -302,6 +362,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 14번 문제
 ```
 #include<stdio.h>
@@ -326,6 +391,11 @@ int main(void) {
 		printf("\n");
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 15번 문제
 ```
@@ -359,6 +429,11 @@ int main(void) {
 	}
 	sort_array(arr);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 16번 문제
 ```
@@ -410,6 +485,11 @@ int main(void) {
 	Descending(arr);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 17번 문제
 ```
 #include<stdio.h>
@@ -430,6 +510,11 @@ int main(void) {
 		printf("\n");
 	}
 }
+
+```
+```
+[실행 결과]
+
 
 ```
 * 18번 문제
@@ -458,5 +543,10 @@ int main(void) {
 		printf("\n");
 	}
 }
+
+```
+```
+[실행 결과]
+
 
 ```

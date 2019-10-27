@@ -318,18 +318,18 @@ int get_blue(int a) {
 int make_rgb(int a) {
 	int r, g, b;
 	int color = 0;
-	
-	r = get_red(a);
-	g = get_green(a);
-	b = get_blue(a);
 
+	// 마이너스 연산을 통해 보색을 구함
+	r = 255 - get_red(a);
+	g = 255 - get_green(a);
+	b = 255 - get_blue(a);
+
+	// or 연산으로 rgb값을 만듬
 	color = color | (r << 16);
 	color = color | (g << 8);
 	color = color | b;
 
-	printf("RGB %X의 보색: %X", a, ~color); // 교제와 동일하게 00FF7F만 출력X FF00FF7F로 출력됨
-	
-	return 0;
+	return color;
 }
 int main(void) {
 	int a;
@@ -337,13 +337,15 @@ int main(void) {
 	printf("RGB 색상? ");
 	scanf_s("%x", &a);
 
-	make_rgb(a);
+	printf("RGB %X의 보색: %06X", a, make_rgb(a));
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+RGB 색상? 0xff0080
+RGB FF0080의 보색: 00FF7F
 ```
 * 10번 문제
 >> rand 함수를 이용해 0 ~ 99 범위의 임의의 정수 10개를 출력하고 그 합계를 출력

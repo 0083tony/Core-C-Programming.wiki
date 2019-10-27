@@ -23,7 +23,7 @@ int main()
 	float x;
 
 	printf("이름: ");
-	// scanf_s 에서 _s를 사용하지 않으려면 #define _CRT_SECURE_NO_WARNINGS 사용
+	// #define _CRT_SECURE_NO_WARNINGS 사용하면 _s를 붙이지 않아도 된다.
 	scanf_s("%s", name, 20);
 
 	printf("학점: ");

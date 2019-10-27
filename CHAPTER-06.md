@@ -269,9 +269,11 @@ int main(void) {
 ```
 #include<stdio.h>
 int get_red(int a) {
+	// 쉬프트 연산으로 Red값을 구함
 	return a >> 16;
 }
 int get_green(int a) {
+	// 쉬프트 연산으로 Green값을 구함
 	a = a >> 8;
 	a = a & 0xFF;
 	return a;
@@ -287,12 +289,15 @@ int main(void) {
 	scanf_s("%x", &a);
 
 	printf("RGB %X의 Red: %d, Greed: %d, Blue: %d", a, get_red(a), get_green(a), get_blue(a));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+RGB 색상? 0xff0080
+RGB FF0080의 Red: 255, Greed: 0, Blue: 128
 ```
 * 9번 문제
 >> Red, Green, Blue 값을 전달받아 RGB값을 생성하는 함수

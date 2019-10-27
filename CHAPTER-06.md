@@ -235,10 +235,13 @@ int is_prime(int n) {
 		}
 		if (i == 2) {
 			prime++;
-			printf("%10d", a);
+			printf("%5d", a);
+			// 소수를 10개 출력할 때마다 줄 바꿈
+			if (prime != 0 && prime % 10 == 0)
+				printf("\n");
 		}
 	}
-	
+	// 소수의 개수 prime을 리턴
 	return prime;
 }
 int main(void) {
@@ -246,14 +249,20 @@ int main(void) {
 
 	printf("1~N사이의 소수를 구합니다. N은? ");
 	scanf_s("%d", &n);
-	
+
 	printf("\n소수는 모두 %d개 입니다.", is_prime(n));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+1~N사이의 소수를 구합니다. N은? 100
+    2    3    5    7   11   13   17   19   23   29
+   31   37   41   43   47   53   59   61   67   71
+   73   79   83   89   97
+소수는 모두 25개 입니다.
 ```
 * 8번 문제
 >> RGB값을 추출하는 함수

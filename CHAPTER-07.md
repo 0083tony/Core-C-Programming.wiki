@@ -30,6 +30,11 @@ int main(void) {
 }
 
 ```
+```
+[실행 결과]
+
+
+```
 * 2번 문제
 ```
 #include<stdio.h>
@@ -60,6 +65,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 3번 문제
 ```
 #include<stdio.h>
@@ -85,6 +95,11 @@ int main(void) {
 	printf("\n최대값: %d\n", max);
 	printf("최소값: %d\n", min);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 4번 문제
 ```
@@ -115,6 +130,11 @@ int main(void) {
 	printf("최소값: 인덱스= %d 값= %d\n", min_index, min);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 5번 문제
 ```
 #include<stdio.h>
@@ -139,6 +159,11 @@ int main(void) {
 	}	
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 6번 문제
 ```
 #include<stdio.h>
@@ -155,6 +180,11 @@ int main(void) {
 		printf("%.1f  ", arr[j]);
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 7번 문제
 ```
@@ -176,6 +206,11 @@ int main(void) {
 	scanf_s("%d", &a);
 	fill_array(a);
 }
+
+```
+```
+[실행 결과]
+
 
 ```
 * 8번 문제
@@ -200,6 +235,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 9번 문제
 ```
 #include<stdio.h>
@@ -222,6 +262,11 @@ int main(void) {
 		}
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 10번 문제
 ```
@@ -253,6 +298,11 @@ int main(void) {
 		printf("\n");
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 11번 문제
 ```
@@ -291,6 +341,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 12번 문제
 ```
 #include<stdio.h>
@@ -323,6 +378,11 @@ int main(void) {
 	}
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 13번 문제
 ```
 #include<stdio.h>
@@ -349,6 +409,11 @@ int main(void) {
 		printf("%4X", arr[i] | brr[i]);
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 14번 문제
 ```
@@ -377,6 +442,11 @@ int main(void) {
 	suf(arr);
 }
 ```
+```
+[실행 결과]
+
+
+```
 * 15번 문제
 ```
 #include<stdio.h>
@@ -391,6 +461,11 @@ int main(void) {
 
 	zero_array(*arr);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 16번 문제
 ```
@@ -416,6 +491,11 @@ int main(void) {
 	scanf_s("%d", &a);
 	find_array(arr, a);
 }
+```
+```
+[실행 결과]
+
+
 ```
 * 17번 문제
 ```
@@ -455,4 +535,9 @@ int main(void) {
 		printf("\n");
 	}
 }
+```
+```
+[실행 결과]
+
+
 ```

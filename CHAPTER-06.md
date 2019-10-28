@@ -388,80 +388,117 @@ int main(void) {
 float calculator(float a, float b, char c) {
 	float n = 0;
 
-	if (c == '+') {
+	switch (c)
+	{
+	case '+':
 		n = a + b;
-	}
-	if (c == '-') {
+		break;
+	case '-':
 		n = a - b;
-	}
-	if (c == '*') {
+		break;
+	case '*':
 		n = a * b;
-	}
-	if (c == '/') {
+		break;
+	case '/':
 		n = a / b;
+	default:
+		printf("Error!!\n");
+		break;
 	}
+
 	return n;
 }
 int main(void) {
 	float a = 0, b = 0;
 	char c;
 
+	// for(;;), while(1) == 무한 루프
 	for (;;) {
 		printf("수식 (0 0 0 입력 시 종료)? ");
-		scanf_s("%f %c %f", &a, &c, 30,&b);
+		scanf_s("%f %c %f", &a, &c, 30, &b);
 
+		// 0 0 0 입력시 무한루프 탈출
 		if (a == 0 && b == 0 && c == '0') {
 			break;
 		}
 		printf("%f\n", calculator(a, b, c));
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+수식 (0 0 0 입력 시 종료)? 12.34 + 1.123
+13.463000
+수식 (0 0 0 입력 시 종료)? 1234.56 * 0.012
+14.814721
+수식 (0 0 0 입력 시 종료)? 0 0 0
 ```
 * 12번 문제
 >> 윤년인지 검사하는 함수
 ```
 #include<stdio.h>
 int is_leap_year(int i) {
-	for (i = 2000; i < 2101; i++) {
-		if ((i % 4 == 0) && (i % 100 != 0) || (i % 400 == 0)) {
-			printf("%d년  ", i);
-		}
+	
+	if ((i % 4 == 0) && (i % 100 != 0) || (i % 400 == 0)) {
+		return i;
 	}
 	return 0;
 }
 int main(void) {
-	int i = 0;
+	int count = 0; // 윤년을 출력하는 횟수 카운터
 
 	printf("2000년 ~ 2100년 사이의 윤년\n");
-	is_leap_year(i);
+
+	for (int i = 2000; i < 2101; i++) {
+
+		// 리턴값이 0이 아니면 함수에서 찾은 윤년 i를 출력
+		if (is_leap_year(i) != 0) {
+			printf("%d년  ", i);
+			count++;
+
+			// 10개의 윤년을 찾을때 마다 줄바꿈
+			if (count % 10 == 0) {
+				printf("\n");
+			}
+		}
+	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+2000년 ~ 2100년 사이의 윤년
+2000년  2004년  2008년  2012년  2016년  2020년  2024년  2028년  2032년  2036년
+2040년  2044년  2048년  2052년  2056년  2060년  2064년  2068년  2072년  2076년
+2080년  2084년  2088년  2092년  2096년
 ```
 * 13번 문제
 >> 연도와 월을 인자로 전달받아 그 달이 며칠인지 구하는 함수
 ```
 #include<stdio.h>
-int get_days_of_month(int year) {
+int is_leap_year(int year) {
+	// 윤년인지 검사하는 함수
 	if ((year % 4 == 0) && (year % 100 != 0) || (year % 400 == 0)) {
-		printf("[ %d년 ]\n", year);
-		printf("1월: 31일	2월: 29일	3월: 31일	4월: 30일	5월: 31일	6월: 30일\n");
-		printf("7월: 31일	8월: 31일	9월: 30일	10월: 31일	11월: 30일	12월: 31일");
-	}
-	else {
-		printf("[ %d년 ]\n", year);
-		printf("1월: 31일	2월: 28일	3월: 31일	4월: 30일	5월: 31일	6월: 30일\n");
-		printf("7월: 31일	8월: 31일	9월: 30일	10월: 31일	11월: 30일	12월: 31일");
+		return year;
 	}
 	return 0;
+}
+int get_days_of_month(int year, int i) {
+	// 해당 년도 달의 날짜수를 리턴하는 함수
+	if (i != 2 && i != 8 && i / 2 == 0) {
+		return 31;
+	}
+	else if (i == 2) {
+		if (is_leap_year(year) != 0) {
+			return 29;
+		}
+		else return 28;
+	}
+	else return 30;
+	
 }
 int main(void) {
 	int year;
@@ -469,13 +506,24 @@ int main(void) {
 	printf("연도? ");
 	scanf_s("%d", &year);
 
-	get_days_of_month(year);
+	printf("[ %d년 ]\n", year);
+
+	for (int i = 1; i < 13; i++) {
+		printf("%2d월:%d일 ", i, get_days_of_month(year, i));
+		if (i == 6) {
+			printf("\n");
+		}
+	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+연도? 2019
+[ 2019년 ]
+ 1월:31일  2월:28일  3월:30일  4월:30일  5월:30일  6월:30일
+ 7월:30일  8월:30일  9월:30일 10월:30일 11월:30일 12월:30일
 ```
 * 14번 문제
 >> 연, 월, 일을 전달받아 유효한 날짜인지 검사하는 함수

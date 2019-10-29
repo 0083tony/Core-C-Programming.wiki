@@ -1,5 +1,6 @@
 ## 포인터
 * 1번 문제
+>> 크기가 3인 double형 배열의 원소의 주소를 출력하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
@@ -8,14 +9,18 @@ int main(void) {
 
 	for (int i = 0; i < 3; i++) {
 		p = &arr[i];
+		// 주소는 %p로 출력
 		printf("x[%d]의 주소: %p\n", i, p);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+x[0]의 주소: 006FFB94
+x[1]의 주소: 006FFB9C
+x[2]의 주소: 006FFBA4
 ```
 * 2번 문제
 ```

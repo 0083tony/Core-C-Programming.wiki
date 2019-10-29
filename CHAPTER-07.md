@@ -334,6 +334,7 @@ int main(void) {
 12월 18000: *********
 ```
 * 10번 문제
+>> 3x3 행렬의 합을 구하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
@@ -354,38 +355,53 @@ int main(void) {
 		}
 		printf("\n");
 	}
-	printf("\nX+Y 행렬:\n");
+	printf("X + Y 행렬:\n");
 
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
-			printf("%3d", arr[i][j] + brr[i][j]);
+			printf("%3d ", arr[i][j] + brr[i][j]);
 		}
 		printf("\n");
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+X 행렬:
+ 10  20  30
+ 40  50  60
+ 70  80  90
+Y 행렬:
+  9   8   7
+  6   5   4
+  3   2   1
+X + Y 행렬:
+ 19  28  37
+ 46  55  64
+ 73  82  91
 ```
 * 11번 문제
+>> 크기가 5,4인 2차원 배열에 학생의 성적을 입력하고 평균을 계산해서 출력하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
-	float arr[5][4], avg[3];
+	float arr[5][4], avg[4];
 	float avg1;
 
 	for (int i = 0; i < 5; i++) {
 		printf("학생   %d번:", i + 1);
 		for (int j = 0; j < 4; j++) {
 			scanf_s("%f", &arr[i][j]);
+			// 과목별로 최대 점수가 정해져 있다
 			if ((j < 3) && (arr[i][j] > 30) || (j == 3) && (arr[i][j] > 10)) {
 				printf("성적을 잘못 입력하였습니다.");
 				return 0;
 			}
 		}
 	}
+	// 학생 개인의 평균 성적
 	for (int c = 0; c < 4; c++) {
 		avg[c] = (arr[0][c] + arr[1][c] + arr[2][c] + arr[3][c] + arr[4][c]) / 5;
 	}
@@ -400,16 +416,24 @@ int main(void) {
 				printf(" ==> %.0f\n", avg1);
 			}
 		}
+		// 전체 학생의 과목별 평균 성적
 		if (a == 4) {
 			printf("\n항목별 평균: %10.2f%10.2f%10.2f%10.2f", avg[0], avg[1], avg[2], avg[3]);
 		}
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
+학생   1번:         28        28        26         9 ==> 91
+학생   2번:         30        27        30        10 ==> 97
+학생   3번:         25        26        24         8 ==> 83
+학생   4번:         18        22        22         5 ==> 67
+학생   5번:         24        25        30        10 ==> 89
 
+항목별 평균:      25.00     25.60     26.40      8.40
 ```
 * 12번 문제
 ```

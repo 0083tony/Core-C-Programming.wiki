@@ -436,32 +436,38 @@ int main(void) {
 항목별 평균:      25.00     25.60     26.40      8.40
 ```
 * 12번 문제
+>> O X로 예매 가능 여부를 표현하는 기차표 예매 프로그램
 ```
 #include<stdio.h>
 int main(void) {
 	int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
 	int a = 0, add = 0, n = 0;
-	
+
 	for (;;) {
 		for (int i = 0; i < 9; i++) {
 			printf("현재 좌석: ");
+			// 예매된 좌석의 수 만큼 X 출력
 			if (add != 0) {
 				for (int j = 0; j < add; j++) {
 					printf("X ");
 				}
 			}
+			// 예매 가능한 좌석의 수 만큼 O 출력
 			for (int k = 0; k < (10 - add); k++) {
 				printf("O ");
 			}
 			printf("\n예매할 좌석수? ");
 			scanf_s("%d", &a);
 			add = a + add;
+			// 예매된 좌석의 번호 출력
 			for (int l = 0; l < a; l++) {
 				n++;
-				printf("%d ", arr[n-1]);
+				printf("%d ", arr[n - 1]);
 			}
 			printf("번 좌석을 예매했습니다.\n");
+
 			if (add == 10)
+				// 전 좌석이 매진되면 프로그램 종료
 				return 0;
 		}
 	}
@@ -470,17 +476,27 @@ int main(void) {
 ```
 [실행 결과]
 
-
+현재 좌석: O O O O O O O O O O
+예매할 좌석수? 2
+1 2 번 좌석을 예매했습니다.
+현재 좌석: X X O O O O O O O O
+예매할 좌석수? 5
+3 4 5 6 7 번 좌석을 예매했습니다.
+현재 좌석: X X X X X X X O O O
+예매할 좌석수? 3
+8 9 10 번 좌석을 예매했습니다.
 ```
 * 13번 문제
+>> 난수로 2개의 배열을 채우고 비트 OR 연산 결과를 출력하는 프로그램
 ```
 #include<stdio.h>
-#include<stdlib.h>
-#include<time.h>
+#include<stdlib.h> // srand(), rand() 함수
+#include<time.h> // time() 함수
 int main(void) {
 	unsigned char arr[16], brr[16];
 	srand(time(NULL));
 
+	// 0~255 사이의 난수를 배열에 채움
 	for (int i = 0; i < 16; i++) {
 		arr[i] = rand() % 256;
 		brr[i] = rand() % 256;
@@ -493,31 +509,37 @@ int main(void) {
 	for (int i = 0; i < 16; i++) {
 		printf("%4X", brr[i]);
 	}
+	// or 연산 후 출력
 	printf("\nimage3: ");
 	for (int i = 0; i < 16; i++) {
 		printf("%4X", arr[i] | brr[i]);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+image1:   D2  CD  F3  E1  1A  61  D8   6  3B  ED  F4  DF  B5  D5  DD  BB
+image2:   54  1B  55  D7  10  81  E2  84  B1  16  7F  6A  3E  27  E6  1A
+image3:   D6  DF  F7  F7  1A  E1  FA  86  BB  FF  FF  FF  BF  F7  FF  BB
 ```
 * 14번 문제
+>> 난수로 배열을 채우고 임의의 순서로 배열을 셔플하는 프로그램
 ```
 #include<stdio.h>
-#include<stdlib.h>
-#include <time.h> 
+#include<stdlib.h> // srand(), rand() 함수
+#include <time.h> // time() 함수
 void suf(int* arr) {
-	srand(time(NULL));
-	size_t i; // 오버플로우 오류로 int가 아닌 size_t 사용
-	for (i = 0; i < 10; i++) {
+	srand(time(NULL)); 
+	// 오버플로우 오류로 int가 아닌 size_t 사용
+	for (size_t i = 0; i < 10; i++) {
+		// 임의의 순서로 셔플
 		size_t j = i + rand() / (RAND_MAX / (10 - i) + 1);
-		int t = arr[j];
+		int temp = arr[j];
 		arr[j] = arr[i];
-		arr[i] = t;
-		printf("%4d", t);
+		arr[i] = temp;
+		printf("%4d", temp);
 	}
 }
 int main(void) {
@@ -529,62 +551,72 @@ int main(void) {
 	}
 	printf("\n셔플 후: ");
 	suf(arr);
+	
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+셔플 전:   12  64  80  42  67   9   8   7  56  48
+셔플 후:   12  64  80  67   7   9  48  56   8  42
 ```
 * 15번 문제
+>> 배열을 0으로 채우는 함수 프로그램
 ```
 #include<stdio.h>
-void zero_array(int arr) {
-	for (int i = 0; i < 10; i++) {
-		arr = 0;
-		printf("%3d", arr);
-	}
+int zero_array(int *arr) {
+	return *arr = 0;
 }
 int main(void) {
 	int arr[10] = { 0,1,2,3,4,5,6,7,8,9 };
 
-	zero_array(*arr);
+	for (int i = 0; i < 10; i++) {
+		zero_array(&arr[i]);
+		printf("%3d", arr[i]);
+	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+  0  0  0  0  0  0  0  0  0  0
 ```
 * 16번 문제
+>> key값을 입력받아 key값과 일치하는 배열의 index를 리턴하는 함수 프로그램
 ```
 #include<stdio.h>
-void find_array(int *arr, int a) {
+int find_array(int* arr, int key) {
 	for (int i = 0; i < 10; i++) {
-		if (arr[i] == a) {
-			printf("%d는 %d번째 원소입니다.\n", a, i+1);
+		if (arr[i] == key) {
+			// 배열은 0번부터 시작하므로 +1
+			return i + 1;
 		}
-		else
-			printf("올바른 숫자를 입력하세요.\n");
-		break;
 	}
+	return -1;
 }
 int main(void) {
 	int arr[10] = { 23,45,62,12,99,83,23,50,72,37 };
-	int a;
+	int key;
 
 	for (int i = 0; i < 10; i++) {
 		printf("%4d", arr[i]);
 	}
 	printf("\n찾을 값? ");
-	scanf_s("%d", &a);
-	find_array(arr, a);
+	scanf_s("%d", &key);
+
+	printf("%d는 %d번째 원소입니다.\n", key, find_array(arr, key));
+	
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+  23  45  62  12  99  83  23  50  72  37
+찾을 값? 12
+12는 4번째 원소입니다.
 ```
 * 17번 문제
 ```

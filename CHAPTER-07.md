@@ -1,90 +1,100 @@
 ## 배열
 * 1번 문제
+>> 크기가 10인 등차수열의 첫 항과 공차를 입력받아 출력하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
 	int a, b;
-	int arr[9];
-	
+	int arr[10];
+
 	printf("첫 번째 항? ");
 	scanf_s("%d", &a);
 	printf("공차? ");
 	scanf_s("%d", &b);
 
-	arr[0] = a;
-	arr[1] = arr[0] + b;
-	arr[2] = arr[1] + b;
-	arr[3] = arr[2] + b;
-	arr[4] = arr[3] + b;
-	arr[5] = arr[4] + b;
-	arr[6] = arr[5] + b;
-	arr[7] = arr[6] + b;
-	arr[8] = arr[7] + b;
-	arr[9] = arr[8] + b;
+	for (int i = 0; i < 10; i++) {
+		if (i != 0)
+			// arr[0]을 제외 나머지는 arr[i-1]에 공차 b를 더한다.
+			arr[i] = arr[i - 1] + b;
+		else if (i == 0)
+			// arr[0] = 첫 번째 항
+			arr[i] = a;
+	}
 
 	printf("등차수열:");
 
+	// 등차수열 출력
 	for (int i = 0; i < 10; i++) {
 		printf(" %d", arr[i]);
 	}
+	return 0;
 }
 
 ```
 ```
 [실행 결과]
 
-
+첫 번째 항? 1
+공차? 5
+등차수열: 1 6 11 16 21 26 31 36 41 46
 ```
 * 2번 문제
+>> 크기가 10인 등비수열의 첫 항과 공차를 입력받아 출력하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
-	float a, b;
-	float arr[9];
-	
+	double a, b;
+	double arr[10];
+
 	printf("첫 번째 항? ");
-	scanf_s("%f", &a);
+	scanf_s("%lf", &a);
 	printf("공차? ");
-	scanf_s("%f", &b);
+	scanf_s("%lf", &b);
 
-	arr[0] = a;
-	arr[1] = arr[0] * b;
-	arr[2] = arr[1] * b;
-	arr[3] = arr[2] * b;
-	arr[4] = arr[3] * b;
-	arr[5] = arr[4] * b;
-	arr[6] = arr[5] * b;
-	arr[7] = arr[6] * b;
-	arr[8] = arr[7] * b;
-	arr[9] = arr[8] * b;
-
-	printf("등차수열: %.1f", arr[0]);
-
-	for (int i = 1; i < 10; i++) {
-		printf(" %.0f", arr[i]);
+	for (int i = 0; i < 10; i++) {
+		if (i != 0)
+			// arr[0]을 제외 나머지는 arr[i-1]에 공차 b를 곱한다.
+			arr[i] = arr[i - 1] * b;
+		else if (i == 0)
+			// arr[0] = 첫 번째 항
+			arr[i] = a;
 	}
+
+	printf("등차수열:");
+
+	// 등차수열 출력
+	for (int i = 0; i < 10; i++) {
+		if (i == 0)printf("%.1f ", arr[i]);
+		else if (i == 9)printf("%e ", arr[i]);
+		else printf("%.0f ", arr[i]);
+	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+첫 번째 항? 1.2
+공차? 5
+등차수열:1.2 6 30 150 750 3750 18750 93750 468750 2.343750e+06
 ```
 * 3번 문제
+>> 크기가 10인 정수형 배열에서 최소값과 최대값을 구하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
 	int arr[10]{ 23,45,62,12,99,83,23,50,72,37 };
-	int i, max, min;
 
-	max = arr[0];
-	min = arr[0];
+	int max = arr[0];
+	int min = arr[0];
 
 	printf("배열: ");
-	for (i = 0; i < 10; i++) {
+	// 배열을 출력
+	for (int i = 0; i < 10; i++) {
 		printf("%d ", arr[i]);
 	}
-	for (i = 0; i < 10; i++) {
+	// 최소값과 최대값은 대소비교로 구한다
+	for (int i = 0; i < 10; i++) {
 		if (arr[i] > max) {
 			max = arr[i];
 		}
@@ -94,14 +104,19 @@ int main(void) {
 	}
 	printf("\n최대값: %d\n", max);
 	printf("최소값: %d\n", min);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+배열: 23 45 62 12 99 83 23 50 72 37
+최대값: 99
+최소값: 12
 ```
 * 4번 문제
+>> 3번 문제의 프로그램에 최대값과 최소값의 index를 같이 출력하는 기능을 추가
 ```
 #include<stdio.h>
 int main(void) {
@@ -116,6 +131,7 @@ int main(void) {
 	for (i = 0; i < 10; i++) {
 		printf("%d ", arr[i]);
 	}
+	// 최소값과 최대값은 대소비교로 구하고 최대값과 최소값의 index i를 저장 
 	for (i = 0; i < 10; i++) {
 		if (arr[i] > max) {
 			max = arr[i];
@@ -128,137 +144,40 @@ int main(void) {
 	}
 	printf("\n최대값: 인덱스= %d 값= %d\n", max_index, max);
 	printf("최소값: 인덱스= %d 값= %d\n", min_index, min);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+배열: 23 45 62 12 99 83 23 50 72 37
+최대값: 인덱스= 4 값= 99
+최소값: 인덱스= 3 값= 12
 ```
 * 5번 문제
+>> 크기가 10인 정수형 배열에서 특정값을 역순으로 찾아서 출력하되 중복 출력은 허용하지 않는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
 	int arr[10]{ 23,45,62,12,99,83,23,50,12,37 };
-	int i, j, n, m;
-	
+	int num;
+
 	printf("배열: ");
 
-	for (i = 0; i < 10; i++) {
+	for (int i = 0; i < 10; i++) {
 		printf("%d ", arr[i]);
 	}
 	printf("\n찾을 값? ");
-	scanf_s("%d", &n);
+	scanf_s("%d", &num);
 
-	for (j = 10; j >= 0; --j) {
-		if (arr[j] == n) {
-			m = j + 1;
-			printf("%d 는 %d번째 원소입니다.", n, m);
+	for (int i = 9; i >= 0; --i) {
+		// 배열에 저장된 수를 역순으로 n과 비교
+		if (arr[i] == num) {
+			// arr[]는 0부터 값이 저장되므로 i+1번째에 저장된 수
+			printf("%d 는 %d번째 원소입니다.", arr[i], i + 1);
+			// 중복 출력 방지를 위해 원소를 찾으면 프로그램 종료
 			return 0;
-		}		
-	}	
-}
-```
-```
-[실행 결과]
-
-
-```
-* 6번 문제
-```
-#include<stdio.h>
-int main(void) {
-	int i, j;
-	float arr[10]{ 1.2,3.4,2.5,6.6,7.7,7.8,6.8,9.7,4.0,1.1 };
-
-	printf("배열: ");
-	for (i = 0; i < 10; i++) {
-		printf("%.1f  ", arr[i]);
-	}
-	printf("\n역순: ");
-	for (j = 9; j >= 0; j--) {
-		printf("%.1f  ", arr[j]);
-	}
-}
-```
-```
-[실행 결과]
-
-
-```
-* 7번 문제
-```
-#include<stdio.h>
-int fill_array(int a) {
-	int i;
-	int arr[20];
-
-	for (i = 0; i < 20; i++) {
-		arr[i] = a;
-		printf("%d  ", arr[i]);
-	}
-	return 0;
-}
-int main(void) {
-	int a;
-	
-	printf("배열의 원소에 저장할 값? ");
-	scanf_s("%d", &a);
-	fill_array(a);
-}
-
-```
-```
-[실행 결과]
-
-
-```
-* 8번 문제
-```
-#include<stdio.h>
-int main(void) {
-	int arr[5];
-	float price, n;
-
-	printf("상품가 5개를 입력하세요:\n");
-
-	for (int i = 0; i < 5; i++) {
-		scanf_s("%d", &arr[i]);
-	}
-
-	printf("할인율(%%)? ");
-	scanf_s("%f", &n);
-
-	for (int i = 0; i < 5; i++) {
-		price = arr[i] - (arr[i] * (0.01 * n));
-		printf("가격:%8d --> 할인가:%8.0f\n", arr[i], price);
-	}
-}
-```
-```
-[실행 결과]
-
-
-```
-* 9번 문제
-```
-#include<stdio.h>
-int main(void) {
-	int arr[11];
-	int a;
-
-	printf("1 ~ 12월 까지 핸드폰 요금을 입력하세요.\n");
-	
-	for (int j = 0; j < 12; j++) {
-		scanf_s("%d", &arr[j]);
-	}
-
-	for (int i = 0; i < 12; i++) {
-		printf("\n%d월 %d: ", i + 1, arr[i]);
-		a = arr[i] / 2000;
-		
-		for (int l = 0; l < a; l++) {
-			printf("*");
 		}
 	}
 }
@@ -266,7 +185,153 @@ int main(void) {
 ```
 [실행 결과]
 
+배열: 23 45 62 12 99 83 23 50 12 37
+찾을 값? 12
+12 는 9번째 원소입니다.
+```
+* 6번 문제
+>> 크기가 10인 실수형 배열을 역순으로 정렬하는 프로그램
+```
+#include<stdio.h>
+int main(void) {
+	double arr[10]{ 1.1,2.2,3.3,4.4,5.5,6.6,7.7,8.8,9.9,10.1 };
+	double temp[10]; // 임시 저장 배열
+	int count = 0;
 
+	printf("배열: ");
+	for (int i = 0; i < 10; i++) {
+		printf("%.1f  ", arr[i]);
+	}
+	// 역순으로 정렬
+	for (int i = 9; i >= 0; i--) {
+		temp[count] = arr[i];
+		count++;
+	}
+	printf("\n역순: ");
+	for (int i = 0; i < 10; i++) {
+		arr[i] = temp[i];
+		printf("%.1f  ", arr[i]);
+	}
+	return 0;
+}
+```
+```
+[실행 결과]
+
+배열: 1.1  2.2  3.3  4.4  5.5  6.6  7.7  8.8  9.9  10.1
+역순: 10.1  9.9  8.8  7.7  6.6  5.5  4.4  3.3  2.2  1.1
+```
+* 7번 문제
+>> 크기가 20인 정수형 배열에 특정값을 입력받아 모두 같은 값으로 채우는 프로그
+```
+#include<stdio.h>
+void fill_array(int a) {
+	int i;
+	int arr[20];
+
+	for (i = 0; i < 20; i++) {
+		arr[i] = a;
+		printf("%d  ", arr[i]);
+	}
+}
+int main(void) {
+	int a;
+
+	printf("배열의 원소에 저장할 값? ");
+	scanf_s("%d", &a);
+	fill_array(a);
+
+	return 0;
+}
+```
+```
+[실행 결과]
+
+배열의 원소에 저장할 값? 7
+7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7
+```
+* 8번 문제
+>> 상품 가격이 저장된 정수형 배열에 대한 할인율(%)을 입력받아 물건의 할인가를 출력하는 프로그램
+```
+#include<stdio.h>
+int main(void) {
+	int arr[5];
+	double price, n;
+
+	printf("상품가 5개를 입력하세요:\n");
+
+	// 입력받은 상품의 가격을 배열에 저장
+	for (int i = 0; i < 5; i++) {
+		scanf_s("%d", &arr[i]);
+	}
+
+	printf("할인율(%%)? ");
+	scanf_s("%lf", &n);
+
+	// 할인가를 연산해서 출력
+	for (int i = 0; i < 5; i++) {
+		price = arr[i] - (arr[i] * (0.01 * n));
+		printf("가격:%8d --> 할인가:%8.0lf\n", arr[i], price);
+	}
+	return 0;
+}
+```
+```
+[실행 결과]
+
+상품가 5개를 입력하세요:
+12000 18000 20000 50000 5600
+할인율(%)? 20
+가격:   12000 --> 할인가:    9600
+가격:   18000 --> 할인가:   14400
+가격:   20000 --> 할인가:   16000
+가격:   50000 --> 할인가:   40000
+가격:    5600 --> 할인가:    4480
+```
+* 9번 문제
+>> 1~12월의 요금을 배열에 저장하고 막대 그래프로 출력하는 프로그램
+```
+#include<stdio.h>
+int main(void) {
+	int arr[12];
+	int a;
+
+	printf("1 ~ 12월 까지 핸드폰 요금을 입력하세요.\n");
+
+	// 배열에 요금을 저장
+	for (int j = 0; j < 12; j++) {
+		scanf_s("%d", &arr[j]);
+	}
+	// 2000원당 * 한개로 출력 == 요금 / 2000
+	for (int i = 0; i < 12; i++) {
+		printf("\n%2d월 %d: ", i + 1, arr[i]);
+		a = arr[i] / 2000;
+
+		for (int l = 0; l < a; l++) {
+			printf("*");
+		}
+	}
+	return 0;
+}
+```
+```
+[실행 결과]
+
+1 ~ 12월 까지 핸드폰 요금을 입력하세요.
+10000 12000 15000 16000 30000 50000 60500 40000 30000 32000 74000 18000
+
+ 1월 10000: *****
+ 2월 12000: ******
+ 3월 15000: *******
+ 4월 16000: ********
+ 5월 30000: ***************
+ 6월 50000: *************************
+ 7월 60500: ******************************
+ 8월 40000: ********************
+ 9월 30000: ***************
+10월 32000: ****************
+11월 74000: *************************************
+12월 18000: *********
 ```
 * 10번 문제
 ```

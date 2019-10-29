@@ -1,6 +1,6 @@
 ## 함수
 * 1번 문제
->> 직사각형의 둘레를 구하는 함수
+>> 직사각형의 둘레를 구하는 함수 프로그램
 ```
 #include<stdio.h>
 int get_perimeter(int a, int b) {
@@ -28,7 +28,7 @@ int main(void) {
 직사각형의 둘레: 60
 ```
 * 2번 문제
->> 정사각형의 넓이를 구하는 함수
+>> 정사각형의 넓이를 구하는 함수 프로그램
 ```
 #include<stdio.h>
 float get_area_of_squarer(float a) {
@@ -53,7 +53,7 @@ int main(void) {
 정사각형의 면적: 12.250000
 ```
 * 3번 문제
->> 두 점 사이의 직선 거리를 구하는 함수
+>> 두 점 사이의 직선 거리를 구하는 함수 프로그램
 ```
 #include<stdio.h>
 #include<math.h> // sqrt(), pow()함수
@@ -82,7 +82,7 @@ int main(void) {
 (0,0)~(3,4) 직선의 길이: 5.000000
 ```
 * 4번 문제
->> 제품의 가격과 한인율을 인자로 받아서 할인가를 리턴하는 함수
+>> 제품의 가격과 한인율을 인자로 받아서 할인가를 리턴하는 함수 프로그램
 ```
 #include<stdio.h>
 int discount_price(int a, int b) {
@@ -120,7 +120,7 @@ int main(void) {
 할인가: 0원
 ```
 * 5번 문제
->> 전달받은 정수가 짝수인지 홀수인지 검사하는 함수
+>> 전달받은 정수가 짝수인지 홀수인지 검사하는 함수 프로그램
 ```
 #include<stdio.h>
 int is_even(int a) {
@@ -176,7 +176,7 @@ int main(void) {
 입력받은 정수 중 짝수는 4개, 홀수는 5개입니다.
 ```
 * 6번 문제
->> 메뉴를 출력하고 선택된 메뉴 항목의 번호를 출력하는 함수
+>> 메뉴를 출력하고 선택된 메뉴 항목의 번호를 출력하는 함수 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
@@ -221,7 +221,7 @@ int main(void) {
 [1. 파일 열기  2.파일 저장  3.인쇄  0.종료] 0
 ```
 * 7번 문제
->> 정수가 소수인지 검사하는 함수
+>> 정수가 소수인지 검사하는 함수 프로그램
 ```
 #include<stdio.h>
 int is_prime(int n) {
@@ -265,7 +265,7 @@ int main(void) {
 소수는 모두 25개 입니다.
 ```
 * 8번 문제
->> RGB값을 추출하는 함수
+>> RGB값을 추출하는 함수 프로그램
 ```
 #include<stdio.h>
 int get_red(int a) {
@@ -300,7 +300,7 @@ RGB 색상? 0xff0080
 RGB FF0080의 Red: 255, Greed: 0, Blue: 128
 ```
 * 9번 문제
->> Red, Green, Blue 값을 전달받아 RGB값을 생성하는 함수
+>> Red, Green, Blue 값을 전달받아 RGB값을 생성하는 함수 프로그램
 ```
 #include<stdio.h>
 int get_red(int a) {
@@ -382,7 +382,7 @@ int main(void) {
 합계: 396
 ```
 * 11번 문제
->> 연산자 2개, 피연산자를 인자로 받아 사칙연산을 수행하는 함수
+>> 연산자 2개, 피연산자를 인자로 받아 사칙연산을 수행하는 함수 프로그램
 ```
 #include<stdio.h>
 float calculator(float a, float b, char c) {
@@ -436,7 +436,7 @@ int main(void) {
 수식 (0 0 0 입력 시 종료)? 0 0 0
 ```
 * 12번 문제
->> 윤년인지 검사하는 함수
+>> 윤년인지 검사하는 함수 프로그램
 ```
 #include<stdio.h>
 int is_leap_year(int i) {
@@ -476,7 +476,7 @@ int main(void) {
 2080년  2084년  2088년  2092년  2096년
 ```
 * 13번 문제
->> 연도와 월을 인자로 전달받아 그 달이 며칠인지 구하는 함수
+>> 연도와 월을 인자로 전달받아 그 달이 며칠인지 구하는 함수 프로그램
 ```
 #include<stdio.h>
 int is_leap_year(int year) {
@@ -595,7 +595,7 @@ int main(void) {
 입력한 날짜는 2019년 2월 28일 입니다.
 ```
 * 15번 문제
->> 정수 1357을 1 ~ 3 번째 자리에서 반올림해 출력하는 함수 프로그램.
+>> 정수 1357을 1 ~ 3 번째 자리에서 반올림해 출력하는 함수 프로그램
 ```
 #include<stdio.h>
 #include<math.h> // pow()함수
@@ -622,85 +622,60 @@ int main(void) {
 2번째 자리에서 반올림한 결과: 1000
 ```
 * 16번 문제
->> 32비트데이터와 비트 위치 pos를 인자로 전달받아 32비트 데이터의 pos번째 비트가 1이면 1 아니면 0을 리턴하는 함수
+>> 32비트데이터와 비트 위치 pos를 인자로 전달받아 32비트 데이터의 pos번째 비트가 1이면 1 아니면 0을 리턴하는 함수 프로그램
 ```
 #include<stdio.h>
-int Re(int n) { // 16진수의 자릿수를 리턴
-	int i = 0;
-	while (1) {
-		if (n != 0) {
-			i++;
-			n = n / 16;
-		}
-		else
-			break;
+int is_bit_set(int num,int pos) {
+	// pos번째 비트의 값을 찾고, 조건 연산
+	if (((num & (1 << (pos - 1))) ? 1 : 0) == 0) {
+		return 0;
 	}
-	return i;
-}
-void prtBin(int n) { // 2진수를 출력
-	int i = 9;
-	int a = 1;
-	
-	for (i; i >= 0; i--) {
-		if (n & (a << i))
-			printf("1");
-		else
-			printf("0");
+	else if (((num & (1 << (pos - 1))) ? 1 : 0) == 1) {
+		return 1;
 	}
-}
-void prtBCD(int n) { // BCD코드 출력
-	int l, i;
-	int a = 1;
-	int b;
-
-	l = Re(n);
-
-	for (i = 1; i < l; i++) {
-		a *= 16;
-	}
-	for (i = 1; i <= l; i++) {
-		b = n / a;
-		prtBin(b);
-		printf("   ");
-		n = n - b * a;
-		a /= 16;
-	}
+	else return -1;
 }
 int main(void) {
-	int n;
+	int num;
+	int count = 0;
+
 	printf("정수? ");
-	scanf_s("%x", &n);
-	
-	prtBCD(n);
+	scanf_s("%x", &num);
+	printf("%X: ", num);
+
+	for (int i = 32; i > 0; i--) {
+		printf("%d", is_bit_set(num, i));
+		count++;
+		// 4bit 출력시 칸 띄우기, count 초기화 
+		if (count == 4) {
+			printf(" ");
+			count = 0;
+		}
+	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+정수? 0x12345678
+12345678: 0001 0010 0011 0100 0101 0110 0111 1000
 ```
 * 17번 문제
->> 전달된 점의 좌표가 어느 사분면의 점인지 알려주는 함수
+>> 전달된 점의 좌표가 어느 사분면의 점인지 알려주는 함수 프로그램
 ```
 #include<stdio.h>
-int get_quadrant(int x,int y) {
+int get_quadrant(int x, int y) {
 
-	if (x > 0 && y > 0) {
-		printf("1사분면에 있습니다.\n");
-		return 1;
-	}
-	if (x < 0 && y > 0) {
-		printf("2사분면에 있습니다.\n");
-		return 2;
-	}
-	if (x < 0 && y < 0) {
-		printf("3사분면에 있습니다.\n");
-		return 3;
-	}
-	if (x > 0 && y < 0) {
-		printf("4사분면에 있습니다.\n");
-		return 4;
-	}
+	// 점의 위치 n분면을 찾아서 리턴
+	if (x > 0 && y > 0) return 1;
+
+	else if (x < 0 && y > 0) return 2;
+
+	else if (x < 0 && y < 0) return 3;
+
+	else if (x > 0 && y < 0) return 4;
+		
 	return 0;
 }
 int main(void) {
@@ -710,111 +685,21 @@ int main(void) {
 		printf("점의 좌표 (x, y)? ");
 		scanf_s("%d %d", &x, &y);
 
-	if (get_quadrant(x, y) == 0)
-		break;
-	}
-
-}
-```
-```
-[실행 결과]
-
-
-```
-* 18번 문제
->> 정수의 약수를 구해서 출력하는 함수
-```
-#include<stdio.h>
-#include<stdlib.h>
-int divisors(int a) {
-	int i, count = 0;
-	
-	printf("%d의 약수: ",a);
-
-	for (i = 1; i <= a; i++) {
-		if (a % i == 0) {
-			count++;
-			printf(" %d ", i);
-		}
-		
-	}
-	printf("==> 총 %d개\n", count);
-	return 0;
-}
-int main(void) {
-	int i;
-	
-	for (i = 0; i < 3; i++) {
-		int a = rand() % 1000;
-		divisors(a);
-	}
-}
-```
-```
-[실행 결과]
-
-
-```
-* 19번 문제
->> 수치 데이터와 스케일을 인자로 받아 그래프를 출력하는 함수
-```
-#include<stdio.h>
-#include<stdlib.h>
-int make_graph(int a) {
-	a = a / 100;
-
-	for (int i = 0; i <= a; ++i) {
-		printf("*");
-	}
-	printf("\n");
-	return 0;
-}
-int main(void) {
-	int i;
-	
-	for (i = 0; i < 3; i++) {
-		int a = rand() % 10000;
-		printf("%d: ", a);
-		make_graph(a);
-	}
-}
-```
-```
-[실행 결과]
-
-
-```
-* 20번 문제
->> 전기 요금을 계산하는 함수
-```
-#include<stdio.h>
-int electric_charge(unsigned int kwh) {
-	float a = 0, b = 0;
-	
-	if (kwh < 201) {
-		a = 910;
-		b = 93.3 * kwh;
-	}
-	if (200 < kwh < 401) {
-		a = 1600;
-		b = 187.9 * (kwh - 200) + (200 * 93.3);
-	}
-	if (400 < kwh) {
-		a = 7300;
-		b = 280.6 * (kwh - 400) + (200 * 93.3) + (200 * 187.9);
-	}
-	printf("전기 요금 합계: %.0f원\n", a + b);
-
-	return a + b;
-}
-int main(void) {
-	unsigned int kwh;
-	
-	for (;;) {
-		printf("월 사용량 (kwh)? ");
-		scanf_s("%d", &kwh);
-
-		if (electric_charge(kwh) <= 0) {
+		switch (get_quadrant(x, y)) {
+			// 0 리턴시 프로그램 종료
+		case 0:
+			return 0;
+		case 1:
+			printf("1사분면에 있습니다.\n");
+			break;
+		case 2:
+			printf("2사분면에 있습니다.\n");
+			break;
+		case 3:
+			printf("3사분면에 있습니다.\n");
+			break;
+		case 4:
+			printf("4사분면에 있습니다.\n");
 			break;
 		}
 	}
@@ -823,6 +708,131 @@ int main(void) {
 ```
 [실행 결과]
 
-
+점의 좌표 (x, y)? 10 20
+1사분면에 있습니다.
+점의 좌표 (x, y)? -10 20
+2사분면에 있습니다.
+점의 좌표 (x, y)? 0 0
 ```
->> 리턴값을 고려하지 않은 문제가 몇개 있습니다.
+* 18번 문제
+>> 0 ~ 999 사이의 난수의 약수를 구해서 출력하는 함수 프로그램
+```
+#include <stdio.h>
+#include <stdlib.h> // rand(),srand() 함수
+#include <time.h> // time() 함수
+void divisors(int a) {
+	int count = 0;
+
+	printf("%d의 약수: ", a);
+
+	for (int i = 1; i <= a; i++) {
+		// 난수 a를 1부터 a까지 나눈 나머지가 0 == count++
+		if (a % i == 0) {
+			// count에 약수의 개수 저장
+			count++;
+			printf("%3d ", i);
+		}
+	}
+	printf("==> 총 %d개\n", count);
+}
+int main(void) {
+	srand(time(NULL)); // 항상 다른 난수를 얻을 수 있다.
+	int i;
+	
+	for (i = 0; i < 3; i++) {
+		// 0~999 사이의 난수
+		int a = rand() % 1000;
+		divisors(a);
+	}
+	return 0;
+}
+```
+```
+[실행 결과]
+
+798의 약수:   1   2   3   6   7  14  19  21  38  42  57 114 133 266 399 798 ==> 총 16개
+520의 약수:   1   2   4   5   8  10  13  20  26  40  52  65 104 130 260 520 ==> 총 16개
+844의 약수:   1   2   4 211 422 844 ==> 총 6개
+```
+* 19번 문제
+>> 수치 데이터와 스케일을 인자로 받아 그래프를 출력하는 함수 프로그램
+```
+#include <stdio.h>
+#include <stdlib.h> // rand(),srand() 함수
+#include <time.h> // time() 함수
+void make_graph(int a) {
+	a = a / 100;
+
+	for (int i = 0; i <= a; ++i) {
+		printf("*");
+	}
+	printf("\n");
+}
+int main(void) {
+	srand(time(NULL)); // 매회 다른 난수를 얻음
+	int i;
+
+	for (i = 0; i < 3; i++) {
+		// 0~9999 사이의 난수를 a에 입력
+		int a = rand() % 10000;
+		printf("%d: ", a);
+		make_graph(a);
+	}
+	return 0;
+}
+```
+```
+[실행 결과]
+
+3657: *************************************
+2303: ************************
+3297: *********************************
+```
+* 20번 문제
+>> 전기 요금을 계산하는 함수 프로그램
+```
+#include<stdio.h>
+double electric_charge(unsigned int kwh) {
+	double a = 0, b = 0;
+
+	// 사용량에 따른 전력량 요금 + 기본 요금 계산
+	if (0 < kwh <= 20) {
+		a = 910;
+		b = 93.3 * kwh;
+
+		if (200 < kwh < 400) {
+			a = 1600;
+			b = 187.9 * (kwh - 200) + (200 * 93.3);
+
+			if (400 < kwh) {
+				a = 7300;
+				b = 280.6 * (kwh - 400) + (200 * 93.3) + (200 * 187.9);
+			}
+		}
+	}
+	// a == 기본 요금, b == 전력량 요금
+	return a + b;
+}
+int main(void) {
+	unsigned int kwh;
+
+	for (;;) {
+		printf("월 사용량 (kwh)? ");
+		scanf_s("%d", &kwh);
+		// -1 입력시 프로그램 종료
+		if (kwh == -1) break;
+
+		printf("전기 요금 합계: %.0f원\n", electric_charge(kwh));
+	}
+	return 0;
+}
+```
+```
+[실행 결과]
+
+월 사용량 (kwh)? 350
+전기 요금 합계: 48445원
+월 사용량 (kwh)? 420
+전기 요금 합계: 69152원
+월 사용량 (kwh)? -1
+```

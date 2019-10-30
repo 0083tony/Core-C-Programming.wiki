@@ -11,7 +11,7 @@ struct Login {
 };
 int main() {
 	struct Login a;
-	
+
 	printf("ID? ");
 	scanf("%s", a.ID);
 	printf("Password? ");
@@ -21,15 +21,20 @@ int main() {
 
 	printf("ID: %s\n", a.ID);
 	printf("Password: ");
+
 	for (size_t i = 0; i < n; i++) {
 		printf("*");
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+ID? Guest
+Password? Idontknow
+ID: Guest
+Password: *********
 ```
 * 2번 문제
 >> 구조체를 사용해 아이디, 패스워드 모두 소문자로 저장하고, 출력하는 함수 프로그램
@@ -45,29 +50,36 @@ void make_lower(char* ID, char* Password) {
 	_strlwr(ID); // error C4996로 인해 strlwr 함수 앞에 '_'을 추가
 	_strlwr(Password);
 }
-void print_login(char *ID, int n) {
+void print_login(char* ID, int n) {
 	printf("ID: %s\n", ID);
 	printf("Password: ");
 	for (size_t i = 0; i < n; i++) {
 		printf("*");
 	}
 }
-int main() {
+int main(void) {
 	struct Login a;
-	
+
 	printf("ID? ");
 	scanf("%s", a.ID);
 	printf("Password? ");
 	scanf("%s", a.Password);
+
 	size_t n = strlen(a.Password);
+
 	make_lower(a.ID, a.Password);
 	print_login(a.ID, n);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+ID? Guest
+Password? Idontknow
+ID: guest
+Password: *********
 ```
 * 3번 문제
 >> 구조체 배열을 이용해 등록해둔 5개의 아이디, 비밀번호와 비교해 같으면 "로그인 성공"이라 출력하는 프로그램
@@ -90,13 +102,18 @@ int main() {
 	{"JQuery","React.js"},
 	{"Git","Github"}
 	};
+
 	for (;;) {
 		printf("ID? ");
 		scanf("%s", ID);
+
 		if (*ID == '.')break;
+
 		getchar();
+
 		printf("Password? ");
 		scanf("%s", Password);
+
 		for (size_t i = 0; i < 5; i++) {
 			if (*ID == *arr[i].ID) {
 				if (*Password == *arr[i].Password) {
@@ -105,12 +122,16 @@ int main() {
 			}
 		}
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+ID? Git
+Password? Github
+로그인 성공
+ID? .
 ```
 * 4번 문제
 >> 구조체를 이용해 입력받은 날짜를 출력하는 함수 프로그램
@@ -118,7 +139,7 @@ int main() {
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <string.h>
-struct AA{
+struct AA {
 	int year = 0;
 	int month = 0;
 	int date = 0;
@@ -126,7 +147,7 @@ struct AA{
 void print_date(int year, int month, int date) {
 	printf("%d / %d / %d\n", year, month, date);
 }
-int main(void){
+int main(void) {
 	struct AA a;
 
 	printf("연? ");
@@ -135,7 +156,7 @@ int main(void){
 	scanf("%d", &a.month);
 	printf("일? ");
 	scanf("%d", &a.date);
-	
+
 	print_date(a.year, a.month, a.date);
 	return 0;
 }
@@ -143,15 +164,17 @@ int main(void){
 ```
 [실행 결과]
 
-
+연? 2019
+월? 12
+일? 25
+2019 / 12 / 25
 ```
 * 5번 문제
 >> 'localtime' 함수를 사용해 오늘의 날짜를 출력하는 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <string.h>
-#include <time.h>
+#include <time.h>// time()함수
 struct DATE {
 	int year;
 	int month;
@@ -171,14 +194,17 @@ void printf_date(struct DATE ti) {
 }
 int main(void) {
 	struct DATE ti;
-	ti = set_as_today();	
+
+	ti = set_as_today();
 	printf_date(ti);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+오늘의 날짜는 2019 / 10 / 30 입니다.
 ```
 * 6번 문제
 >> 구조체 2개를 매개변수로 전달받아 입력된 날짜가 같은지 비교하는 함수 프로그램
@@ -204,17 +230,23 @@ int main(void) {
 	for (;;) {
 		printf("날짜(연 월 일)? ");
 		scanf("%d %d %d", &input.year, &input.month, &input.date);
+
 		if ((input.year == 0) && (input.month == 0) && (input.date == 0)) {
 			break;
 		}
 		is_same_date(hld, input);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+날짜(연 월 일)? 2019 1 1
+2019/1/1은 공휴일 입니다.
+날짜(연 월 일)? 2019 1 2
+2019/1/2은 공휴일이 아닙니다.
+날짜(연 월 일)? 0 0 0
 ```
 * 7번 문제
 >>  'localtime' 함수를 이용해 오늘 날짜를 구하고 "Today is Jan 1 2019" 형식으로 출력하는 프로그램

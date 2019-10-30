@@ -342,13 +342,15 @@ X+Y 행렬:
   73  82  91
 ```
 * 11번 문제
+>> 포인터를 사용해 입력받은 가로, 세로의 길이를 함수로 전달해 직사각형의 넓이와 둘레를 출력하는 프로그램
 ```
 #include<stdio.h>
-void get_rect_info(int *a, int *b) {
+void get_rect_info(int* pa, int* pb) {
 	int area, girth;
 
-	area = (*a) * (*b);
-	girth = (*a + *b) * 2;
+	// 넓이, 둘레 계산
+	area = (*pa) * (*pb);
+	girth = (*pa + *pb) * 2;
 
 	printf("넓이: %d, 둘레: %d", area, girth);
 }
@@ -360,48 +362,71 @@ int main(void) {
 	printf("세로? ");
 	scanf_s("%d", &b);
 
-	get_rect_info(&a, &b);
+	int* pa = &a;
+	int* pb = &b;
+
+	// 포인터 pa,pb를 매개변수로 전달
+	get_rect_info(pa, pb);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+가로? 10
+세로? 20
+넓이: 200, 둘레: 60
 ```
 * 12번 문제
+>> 정수형 배열과 키 값을 매개변수로 전달받아 키 값을 모두 찾아 배열에 저장해 리턴하는 함수 프로그램
 ```
 #include<stdio.h>
-void find_all_in_array(int* arr, int a) {
-	int count = 0;
-	for (int i = 0; i < 10; i++) {
-		if (arr[i] == a) {
+int find_all_in_array(int* arr, int size, int key) {
+	int count = 0; 
+
+	// key값과 동일한 배열원소 발견시 index를 arr에 저장 후 count++
+	for (int i = 0; i < size; i++) {
+		if (arr[i] == key) {
+			arr[count] = i;
 			count++;
 		}
 	}
-	printf("찾은 항목은 모두 %d개입니다.\n", count);
-	printf("찾은 항목의 인덱스: ");
-	for (int i = 0; i < 10; i++) {
-		if (arr[i] == a) {
-			printf("%3d", i);
-		}
-	}
+	return count;	
 }
 int main(void) {
 	int arr[10] = { 12,45,62,12,99,83,23,12,72,37 };
-	int a;
+	int key, index;
+	int size = 10; // 배열의 크기
 
 	for (int i = 0; i < 10; i++) {
 		printf("%3.d", arr[i]);
 	}
+
 	printf("\n찾을 값? ");
-	scanf_s("%d", &a);
-	find_all_in_array(arr, a);
+	scanf_s("%d", &key);
+
+	// 배열, 배열의 크기, key값을 매개변수로 전달
+	index = find_all_in_array(arr, size, key);
+
+	printf("찾은 항목은 모두 %d개입니다.\n", index);
+	printf("찾은 항목의 인덱스: ");
+
+	// 항목의 인덱스 출력
+	for (int i = 0; i < index; i++) {
+		printf("%3d", arr[i]);
+	}
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+ 12 45 62 12 99 83 23 12 72 37
+찾을 값? 12
+찾은 항목은 모두 3개입니다.
+찾은 항목의 인덱스:   0  3  7
 ```
 * 13번 문제
 ```

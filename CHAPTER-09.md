@@ -33,15 +33,16 @@ int main(void) {
 공백 문자의 개수: 3
 ```
 * 2번 문제
+>> 문자 배열을 매개변수로 전달받아 공백 문자를 모두 제거하는 함수 프로그램
 ```
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include<ctype.h>// isspace() 함수
 void remove_space(char* str) {
 	char* pstr = str;
 
 	while (*str != 0) {
-		if (*str != ' ') {
+		// 공백문자를 제외하고 배열에 저장
+		if (isspace(*str) == 0) {
 			if (pstr != str)
 				* pstr = *str;
 			pstr++;
@@ -57,12 +58,15 @@ int main(void) {
 	scanf_s("%[^\n]s", str, 256);
 	remove_space(str);
 	printf("공백 문자 제거후: %s", str);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+문자열? ABCDEF abcdef   12345
+공백 문자 제거후: ABCDEFabcdef12345
 ```
 * 3번 문제
 ```

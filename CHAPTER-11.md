@@ -482,16 +482,21 @@ char* join_string(char* A, char* B) {
 int main(void) {
 	char A[100] = { "first string for join string function " };
 	char B[100] = { "second string for join string function " };
-	
+
 	printf("첫 번째 문자열? %s\n", A);
 	printf("두 번째 문자열? %s\n", B);
+
 	printf("%s", join_string(A, B));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+첫 번째 문자열? first string for join string function
+두 번째 문자열? second string for join string function
+first string for join string function second string for join string function
 ```
 * 12번 문제
 >> 동적 메모리를 사용하여, 크기가 다른 정수형 배열을 'memcpy' 함수를 사용해 하나의 배열로 합치고 정렬 후 리턴하는 함수 프로그램
@@ -503,7 +508,7 @@ int main(void) {
 int compare(const void* a, const void* b) {
 	return (strcmp((char*)a, (char*)b));
 }
-int* merge_array(int* A, int* B, int *AB) {
+int* merge_array(int* A, int* B, int* AB) {
 	memcpy(AB, A, 40);
 	memcpy(AB + 5, B, 40); // A배열의 크기인 5를 더해 그 이후의 배열에 B값을 저장
 	qsort((void*)AB, 40, sizeof(AB[0]), compare); // 오름차순 정렬
@@ -529,12 +534,16 @@ int main(void) {
 		printf("%d ", AB[i]);
 	}
 	free(AB); // 동적 메모리 할당 해제
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+arr1: 1 3 5 7 9
+arr2: 2 4 6 8 10 12
+merged array: 1 1 2 3 3 4 5 6 7 8 9
 ```
 * 13번 문제
 >> 배열의 행과 열의 크기를 입력받아 2차원 배열을 동적 메모리에 할당하고 0~9사이의 난수를 입력받아 출력하는 프로그램
@@ -573,7 +582,11 @@ int main(void) {
 ```
 [실행 결과]
 
-
+배열의 행 크기? 3
+배열의 열 크기? 10
+7 2 3 2 0 4 9 0 2 5
+4 5 1 4 6 5 9 8 8 0
+4 4 5 2 5 4 8 4 6 7
 ```
 * 14번 문제
 >> 13번 문제의 함수 프로그램에 같은 행의 원소의 합계와 같은 열의 원소의 합계를 출력하는 기능을 추가한 프로그램

@@ -295,46 +295,60 @@ int main(void) {
 전화번호(. 입력 시 종료)? .
 ```
 * 8번 문제
+>> 입력받은 문자열을 시저 암호화 하는 프로그램
 ```
-#include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include <stdio.h>
+#include <string.h>// strlen()함수
 #define MAX 256
 int main(void) {
 	char pass[MAX] = "";
-	int a = 0;
-	size_t b;
+	int key = 0;
+	size_t size;
 
 	for (;;) {
 		printf("문자열? ");
 		scanf_s("%[^\n]s", &pass, MAX);
-		
+
+		// .입력시 프로그램 종료
 		if (*pass == '.')
 			break;
-		
-		printf("암호 키(정수)? ");
-		scanf_s("%d", &a);
-		getchar(); // 버퍼에 남아있는 \n을 지우지않으면 scanf %s를 무시하게됨.
 
-		b = strlen(pass);
-		for (int i = 0; i < b; i++) {
-			pass[i] = pass[i] + a;
+		printf("암호 키(정수)? ");
+		scanf_s("%d", &key);
+
+		getchar(); // 버퍼 비움
+
+		// 문자열의 크기를 구함
+		size = strlen(pass);
+
+		// 문자열에 key를 더해 암호화
+		for (size_t i = 0; i < size; i++) {
+			if (pass[i] != ' ') {
+				pass[i] = pass[i] + key;
+			}
 		}
 		printf("암호화된 문자열: %s\n", pass);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+문자열? ABCDEF
+암호 키(정수)? 1
+암호화된 문자열: BCDEFG
+문자열? C# C C++
+암호 키(정수)? 3
+암호화된 문자열: F& F F..
+문자열? .
 ```
 * 9번 문제
+>> 파일 이름과 확장자를 입력받아 확장자를 포함한 파일명을 출력하는 프로그램
 ```
-#define _CRT_SECURE_NO_WARNINGS // stract 경고로 컴파일에러 방지
+#define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include<string.h>// strcat()함수
 #define MAX 256
 int main(void) {
 	char name[MAX] = "";
@@ -343,59 +357,74 @@ int main(void) {
 
 	printf("파일명? ");
 	scanf("%[^\n]s", name);
-	getchar();
+
+	getchar(); // 버퍼를 비움
+
 	printf("확장자? ");
 	scanf("%[^\n]s", extn);
 
+	// 문자열을 하나로 병합
 	strcat(name, dot);
 	strcat(name, extn);
 
 	printf("전체 파일명:  %s", name);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+파일명? Empty_class
+확장자? avi
+전체 파일명: Empty_class.avi
 ```
 * 10번 문제
+>> 영문 이름을 입력받아 이니셜을 출력하는 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include<string.h> //strlen(),strupr()함수
+#include<ctype.h> //isblank()함수
 #define MAX 256
 int main(void) {
 	char name[MAX] = "";
-	
-	
+
 	for (;;) {
 		printf("영문 이름? ");
-		scanf("%[^\n]s", name);
-		getchar();
-		if (*name == '.') {
-			break;
-		}
-		printf("이니셜: ");
-		_strupr(name);
+		scanf("%[^\n]s", name);// %[^\n]s == \n을 제외한 모든 문자를 입력받음
 
-		for (int i = 0; i < strlen(name); i++) {
+		getchar();// 버퍼를 비움
+
+		if (*name == '.')// .입력시 프로그램 종료
+			break;
+		
+		printf("이니셜: ");
+
+		_strupr(name);// 함수에 _붙이면 error C4996 오류 x
+
+		for (size_t i = 0; i < strlen(name); i++) {
 			if (i == 0) {
 				printf("%c", name[0]);
 			}
+			// 공백 문자 뒤의 문자를 저장
 			if (isblank(name[i])) {
 				printf("%c", name[i + 1]);
 			}
 		}
 		printf("\n");
 	}
-	
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+영문 이름? Tony Kim
+이니셜: TK
+영문 이름? tony kim
+이니셜: TK
+영문 이름? .
 ```
 * 11번 문제
 ```

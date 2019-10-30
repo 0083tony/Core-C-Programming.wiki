@@ -12,20 +12,28 @@ int count_digits(int a) {
 }
 int main(void) {
 	int a;
+
 	for (;;) {
 		printf("정수? ");
 		scanf("%d", &a);
+
 		if (a == 0)
 			break;
+
 		printf("count of dihits: %d\n", count_digits(a));
 		getchar();
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+정수? 12345
+count of dihits: 5
+정수? 10000000
+count of dihits: 8
+정수? 0
 ```
 * 2번 문제
 >> 재귀 함수를 사용해 정수에 있는 모든 수의 합을 구하는 프로그램

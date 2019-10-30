@@ -106,10 +106,10 @@ int main(void) {
 변환 후: abcdefg ABCDEFG
 ```
 * 4번 문제
+>> 문자열을 입력받아 역순으로 변환해 출력하는 함수 프로그램
 ```
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include<string.h>// strlen()함수
 void reverse_string(char* str, int n) {
 	char temp;
 
@@ -121,36 +121,41 @@ void reverse_string(char* str, int n) {
 }
 int main(void) {
 	char str[256];
-	int n;
+	int size;
 
 	printf("문자열? ");
 	scanf_s("%[^\n]", str, 256);
 
-	n = strlen(str);
-	
-	reverse_string(str, n);
+	size = strlen(str);
+
+	reverse_string(str, size);
 	printf("변환 후: %s", str);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+문자열? Atom Visualcode
+변환 후: edoclausiV motA
 ```
 * 5번 문제
+>> 대소문자를 구분하지 않고 문자열을 비교하는 함수 프로그램
 ```
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
-#define SIZE 255
+#define SIZE 255 // SIZE를 255로 정의
 int strcmp_ic(char* a, char* b) {
 
+	// 대문자를 모두 소문자로 변경해 비교
 	while (*a >= 'A' && *a <= 'Z') {
+		// ASCII A+32 == a
 		*a = *a + 32;
 	}
 	while (*b >= 'A' && *b <= 'Z') {
 		*b = *b + 32;
 	}
+	//같으면 1 다르면 -1 리턴
 	if (*a == *b) {
 		return 1;
 	}
@@ -160,7 +165,7 @@ int strcmp_ic(char* a, char* b) {
 int main(void) {
 	char a[SIZE] = "";
 	char b[SIZE] = "";
-	
+
 	printf("첫 번째 문자열? ");
 	gets_s(a, sizeof(a));
 	printf("두 번째 문자열? ");
@@ -168,14 +173,19 @@ int main(void) {
 
 	if (strcmp_ic(a, b) < 0) {
 		printf("%s와 %s가 다릅니다.\n", a, b);
-	}else
+	}
+	else
 		printf("%s와 %s가 같습니다.\n", a, b);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+첫 번째 문자열? KimChi
+두 번째 문자열? kIMchi
+kimChi와 kIMchi가 같습니다.
 ```
 * 6번 문제
 ```

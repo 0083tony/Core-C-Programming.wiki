@@ -358,21 +358,38 @@ int main(void) {
 	{"Bohemian Rhapsody"},
 	{"Insidious"}
 	};
+
 	printf("<<정렬 전>>\n");
+
 	for (int i = 0; i < 5; i++) {
 		printf("%s\n", MOVIE[i]);
 	}
+
 	qsort((void*)MOVIE, 5, sizeof(MOVIE[0]), compare);
 	printf("\n<<정렬 후>>\n");
+
 	for (int i = 0; i < 5; i++) {
 		printf("%s\n", MOVIE[i]);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
+<<정렬 전>>
+Avengers
+MI:Fallout
+Ant-Man
+Bohemian Rhapsody
+Insidious
 
+<<정렬 후>>
+Ant-Man
+Avengers
+Bohemian Rhapsody
+Insidious
+MI:Fallout
 ```
 * 10번 문제
 >> 문자열 배열을 오름차순으로 정리하고, 특정 문자열을 'bsearch'를 사용해 검색한 후 수정하는 프로그램
@@ -393,15 +410,22 @@ int main(void) {
 	{"Bohemian Rhapsody"},
 	{"Insidious"}
 	};
+
 	qsort((void*)MOVIE, 5, sizeof(MOVIE[0]), compare);
+
 	printf("<<영화 목록>>\n");
+
 	for (int i = 0; i < 5; i++) {
 		printf("%s\n", MOVIE[i]);
 	}
+
 	printf("제목? ");
 	scanf_s("%s", key_word, 20);
+
 	char* found = (char*)bsearch(key_word, MOVIE, 5, 20, compare);
+
 	getchar();
+
 	for (int i = 0; i < 5; i++) {
 		if (*found == *MOVIE[i]) {
 			printf("수정할 제목? ");
@@ -409,19 +433,36 @@ int main(void) {
 			goto A;
 		}
 	}
-	A:
+A:
 	printf("\n");
 	qsort((void*)MOVIE, 5, sizeof(MOVIE[0]), compare);
+
 	printf("<<영화 목록>>\n");
+
 	for (int i = 0; i < 5; i++) {
 		printf("%s\n", MOVIE[i]);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
+<<영화 목록>>
+Ant-Man
+Avengers
+Bohemian Rhapsody
+Insidious
+MI:Fallout
+제목? Ant-Man
+수정할 제목? Ant-Man and the Wasp
 
+<<영화 목록>>
+Ant-Man
+Avengers
+Bohemian Rhapsody
+Insidious
+MI:Fallout
 ```
 * 11번 문제
 >> 메인 함수의 문자열을 변경시키지 않기위해 동적 메모리를 할당하고, 전달받은 문자열을 합쳐서 리턴하는 함수 프로그램.

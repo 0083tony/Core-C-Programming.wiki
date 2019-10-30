@@ -69,20 +69,23 @@ int main(void) {
 공백 문자 제거후: ABCDEFabcdef12345
 ```
 * 3번 문제
+>> 대문자와 소문자를 서로 변환하는 함수 프로그램
 ```
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include<string.h>// strlen()함수
+#include<ctype.h>// isupper(),toupper()함수
 int main(void) {
 	char str[256];
-	int n;
+	int size;
 
 	printf("문자열? ");
 	scanf_s("%[^\n]", str, 256);
 
-	n = strlen(str);
-	
-	for (int i = 0; i < n; i++) {
+	// 문자열의 크기
+	size = strlen(str);
+
+	// 대문자 소문자 변환
+	for (int i = 0; i < size; i++) {
 		if (isupper(str[i])) {
 			str[i] = tolower(str[i]);
 		}
@@ -90,13 +93,17 @@ int main(void) {
 			str[i] = toupper(str[i]);
 		}
 	}
+
 	printf("변환 후: %s", str);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+문자열? ABCDEFG abcdefg
+변환 후: abcdefg ABCDEFG
 ```
 * 4번 문제
 ```

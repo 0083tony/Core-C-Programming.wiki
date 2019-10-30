@@ -23,31 +23,34 @@ x[1]의 주소: 006FFB9C
 x[2]의 주소: 006FFBA4
 ```
 * 2번 문제
+>> 포인터를 사용해 배열의 원소를 출력하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
-	float arr[10] = { 0.1,2,3.4,5.2,4.5,7.8,9.7,1.4,6.6,7.2 };
-	float *p;
-	
+	double arr[10] = { 0.1,2,3.4,5.2,4.5,7.8,9.7,1.4,6.6,7.2 };
+	double* p;
+
 	for (int i = 0; i < 10; i++) {
 		p = &arr[i];
 		printf("%6.2f", *p);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+  0.10  2.00  3.40  5.20  4.50  7.80  9.70  1.40  6.60  7.20
 ```
 * 3번 문제
+>> 배열을 포인터를 사용해 순서대로 출력하고 역순으로 한번 더 출력하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
 	int arr[10] = { 44,32,65,23,45,76,77,89,23,45 };
 	int* p;
 	p = &arr[0];
-	
+
 	printf("배열: ");
 	for (int i = 0; i < 10; i++) {
 		printf("%d ", *p);
@@ -58,61 +61,81 @@ int main(void) {
 		p--;
 		printf("%d ", *p);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+배열: 44 32 65 23 45 76 77 89 23 45
+역순: 45 23 89 77 76 45 23 65 32 44
 ```
 * 4번 문제
+>> 포인터를 사용해 배열의 평균값을 구하는 프로그램
 ```
 #include<stdio.h>
 int main(void) {
-	float arr[10] = { 0.1,2,3.4,5.2,4.5,7.8,9.7,1.4,6.6,7.2 };
-	float* p;
-	float avg = 0;
+	double arr[10] = { 0.1,2,3.4,5.2,4.5,7.8,9.7,1.4,6.6,7.2 };
+	double* p;
+	double avg = 0;
 
 	printf("배열: ");
+	// 배열의 원소를 출력하고 평균값을 avg에 저장
 	for (int i = 0; i < 10; i++) {
-		printf("%6.2f", arr[i]);
+		printf("%.2f  ", arr[i]);
 		p = &arr[i];
 		avg = *p + avg;
 	}
 	printf("\n평균: %f", avg / 10);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+배열: 0.10  2.00  3.40  5.20  4.50  7.80  9.70  1.40  6.60  7.20
+평균: 4.790000
 ```
 * 5번 문제
+>> 포인터로 매개변수를 전달해 등차수열을 연산하는 함수 프로그램
 ```
 #include<stdio.h>
+void arith_seq(int, int);
 int main(void) {
 	int arr[10];
 	int a, b, * p;
 
 	printf("첫번째 항? ");
 	scanf_s("%d", &a);
-	printf("공창? ");
+	printf("공차? ");
 	scanf_s("%d", &b);
 
+	// arr[0] = 첫번째 항, 포인터 p = arr[0]
 	arr[0] = a;
 	p = &arr[0];
 
+	// 포인터 p, 공차 b를 매개변수로 함수에 전달
+	arith_seq(*p, b);
+	
+	return 0;
+}
+void arith_seq(int p, int num) {
 	printf("등차수열: ");
+
+	// 등차수열 연산, 출력
 	for (int i = 0; i < 10; i++) {
-		printf("%d ", *p);
-		*p = *p + b;
+		printf("%d ", p);
+		p = p + num;
 	}
 }
 ```
 ```
 [실행 결과]
 
-
+첫번째 항? 1
+공차? 7
+등차수열: 1 8 15 22 29 36 43 50 57 64
 ```
 * 6번 문제
 ```

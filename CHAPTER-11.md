@@ -51,17 +51,24 @@ int main(void) {
 	for (;;) {
 		printf("정수? ");
 		scanf_s("%d", &n);
+
 		if (n == 0)
 			break;
+
 		printf("sum of digits: %d\n", sum_digits(n, a));
 		getchar();
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+정수? 12345
+sum of digits: 15
+정수? 1000000
+sum of digits: 1
+정수? 0
 ```
 * 3번 문제
 >> 재귀 함수를 사용해 피보나치 수열의 n번 항까지를 출력하는 프로그램

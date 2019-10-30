@@ -275,20 +275,23 @@ void printf_date_eng(struct DATE ti) {
 	};
 	for (size_t i = 0; i < 12; i++) {
 		if (ti.month == i + 1) {
-			printf("Todat is %s %d %d\n", month[i], ti.date, ti.year);
+			printf("Today is %s %d %d\n", month[i], ti.date, ti.year);
 		}
 	}
 }
 int main(void) {
 	struct DATE ti;
+
 	ti = set_as_today();
 	printf_date_eng(ti);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+Today is Oct 30 2019
 ```
 * 8번 문제
 >> 각 제품의 이름, 가격, 재고를 저장하는 구조체를 정의하고 구조체를 매개변수로 전달받아 출력하는 함수 프로그램
@@ -306,19 +309,26 @@ void printf_product(struct PRODUCT a) {
 }
 int main(void) {
 	struct PRODUCT a;
+
 	printf("제품명? ");
 	scanf("%s", a.name);
 	printf("가격? ");
 	scanf("%d", &a.price);
 	printf("재고? ");
 	scanf("%d", &a.stock);
+
 	printf_product(a);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+제품명? 아메리카노
+가격? 4000
+재고? 10
+[ 아메리카노  4000원  재고:10 ]
 ```
 * 9번 문제
 >> 구조체를 매개변수로 전달받아 주문을 처리하는 재고 관리가 가능한 함수 프로그램
@@ -331,14 +341,15 @@ struct PRODUCT {
 	int price;
 	int stock;
 };
-int order(struct PRODUCT a,int n) {
+int order(struct PRODUCT a, int n) {
 	int price = a.price * n;
 	int stock = a.stock - n;
+
 	if (stock <= 0) {
 		printf("재고가 부족합니다.\n");
 		return 0;
 	}
-	else{
+	else {
 		printf("결제 금액: %d 재고: %d\n", price, stock);
 	}
 	return stock;
@@ -346,30 +357,42 @@ int order(struct PRODUCT a,int n) {
 int main(void) {
 	struct PRODUCT a;
 	int n;
+
 	printf("제품명? ");
 	scanf("%s", a.name);
 	printf("가격? ");
 	scanf("%d", &a.price);
 	printf("재고? ");
 	scanf("%d", &a.stock);
+
 	for (;;) {
-		star:
+	star:
 		printf("주문 수량? ");
 		scanf("%d", &n);
+
 		if (n == 0) {
 			break;
 		}
 		if (order(a, n) == 0) {
 			goto star;
 		}
+
 		a.stock = a.stock - n;
-	}	
+	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+제품명? 아메리카노
+가격? 4000
+재고? 10
+주문 수량? 3
+결제 금액: 12000 재고: 7
+주문 수량? 20
+재고가 부족합니다.
+주문 수량? 0
 ```
 * 10번 문제
 >> 구조체 배열을 이용해 5가지 정보를 입력받고 출력하는 프로그램
@@ -385,30 +408,41 @@ struct PRODUCT {
 int main(void) {
 	struct PRODUCT a[5];
 	int n = 0;
-	
+
 	for (;;) {
 		printf("제품명? ");
 		scanf("%[^\n]s", a[n].name);
+
 		if (*a[n].name == '.') {
 			break;
 		}
+
 		printf("가격 재고?  ");
 		scanf("%d %d", &a[n].price, &a[n].stock);
 		getchar(); // 버퍼값을 비우지 않으면 scanf 무시
 		n++;
+
 		if (n == 5) {
 			break;
 		}
 	}
+
 	for (int i = 0; i < n; i++) {
 		printf("[ %s  %d원  재고:%d ]\n", a[i].name, a[i].price, a[i].stock);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+제품명? 아메리카노
+가격 재고?  4000 10
+제품명? 플랫화이트
+가격 재고?  5000 10
+제품명? .
+[ 아메리카노  4000원  재고:10 ]
+[ 플랫화이트  5000원  재고:10 ]
 ```
 * 11번 문제
 >> 크기가 5인 구조체 배열을 사용해 재고 관리가 가능한 주문 처리하는 프로그램(변수 초기화는 임의의 값)

@@ -138,11 +138,29 @@ void arith_seq(int p, int num) {
 등차수열: 1 8 15 22 29 36 43 50 57 64
 ```
 * 6번 문제
+>> 배열을 매개변수로 전달받아 배열의 최대값과 최소값을 구하는 함수 프로그램
 ```
 #include<stdio.h>
-int get_min_max(int *arr) {
+void get_min_max(int*);
+int main(void) {
+	int arr[10] = { 23,45,62,12,99,83,23,50,72,37 };
+
+	printf("배열: ");
+	// 배열의 원소를 출력
+	for (int i = 0; i < 10; i++) {
+		printf("%d ", arr[i]);
+	}
+
+	// 배열을 매개변수로 함수에 전달
+	get_min_max(arr);
+
+	return 0;
+}
+void get_min_max(int* arr) {
+	// 대소비교를 하기 위해 max, min의 초기값은 arr[0]
 	int max = arr[0], min = arr[0];
 
+	// 배열의 원소를 대소비교 작으면 min 크면 max에 저장
 	for (int i = 0; i < 10; i++) {
 		if (min >= arr[i]) {
 			min = arr[i];
@@ -151,85 +169,93 @@ int get_min_max(int *arr) {
 			max = arr[i];
 		}
 	}
+
 	printf("\n최대값: %d\n", max);
 	printf("최소값: %d\n", min);
-	return 0;
-}
-int main(void) {
-	int arr[10] = { 23,45,62,12,99,83,23,50,72,37 };
-	
-	printf("배열: ");
-	for (int i = 0; i < 10; i++) {
-		printf("%d ", arr[i]);
-	}
-	get_min_max(arr);
 }
 ```
 ```
 [실행 결과]
 
-
+배열: 23 45 62 12 99 83 23 50 72 37
+최대값: 99
+최소값: 12
 ```
 * 7번 문제
+>> 크기가 10인 실수형 배열을 매개변수로 전달해 역순으로 출력하는 함수 프로그램
 ```
 #include<stdio.h>
-void reverse_array(double *arr) {
-	double* p;
-	p = &arr[10];
-	
+void reverse_array(double* arr) {
+	double* p = &arr[10];
+
 	printf("\n역순: ");
+
 	for (int i = 0; i < 10; i++) {
 		p--;
-		printf("%5.1f", *p);
+		printf("%.1f  ", *p);
 	}
 }
 int main(void) {
 	double arr[10] = { 1.2,3.1,4.3,4.5,6.7,2.3,3.8,7.9,2.3,5.8 };
-	
+
 	printf("배열: ");
+
 	for (int i = 0; i < 10; i++) {
-		printf("%5.1f", arr[i]);
+		printf("%.1f  ", arr[i]);
 	}
+
+	// 배열을 매개변수로 함수에 전달
 	reverse_array(arr);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+배열: 1.2  3.1  4.3  4.5  6.7  2.3  3.8  7.9  2.3  5.8
+역순: 5.8  2.3  7.9  3.8  2.3  6.7  4.5  4.3  3.1  1.2
 ```
 * 8번 문제
+>> 크기가 20인 배열을 매개변수로 전달받아 입력받은 정수로 채우는 함수 프로그램
 ```
 #include<stdio.h>
-void fill_array(int* parr, int* a) {
-	*parr = *a;
+void fill_array(int* parr, int* num) {
+	// 포인터 역참조 주소에 값을 저장
+	*parr = *num;
 }
 int main(void) {
 	int arr[20];
-	int a;
+	int num;
 
 	printf("배열의 원소에 저장할 값? ");
-	scanf_s("%d", &a);
+	scanf_s("%d", &num);
 
 	printf("배열: ");
+
 	for (int i = 0; i < 20; i++) {
-		fill_array(arr, &a);
+		fill_array(arr, &num);
 		printf("%d ", *arr);
 	}
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+배열의 원소에 저장할 값? 7
+배열: 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
 ```
 * 9번 문제
+>> 4행 5열의 2차원 배열을 매개변수로 전달하고 입력받은 값으로 2차원 배열을 채우는 함수 프로그램
 ```
+#define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
-void fill_array_2D(int (*arr)[5], int *a) {
+void fill_array_2D(int(*arr)[5], int* num) {
 	for (int i = 0; i < 4; i++) {
 		for (int j = 0; j < 5; j++) {
-			arr[i][j] = *a;
+			arr[i][j] = *num;
 			printf("%d ", arr[i][j]);
 		}
 		printf("\n");
@@ -237,24 +263,33 @@ void fill_array_2D(int (*arr)[5], int *a) {
 }
 int main(void) {
 	int arr[4][5];
-	int a;
+	int num;
 
 	printf("배열의 원소에 저장할 값? ");
-	scanf_s("%d", &a);
-	
-	fill_array_2D(arr, &a);
+	scanf("%d", &num);
+
+	// 2차원 배열과 num을 매개변수로 전달
+	fill_array_2D(arr, &num);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+배열의 원소에 저장할 값? 3
+3 3 3 3 3
+3 3 3 3 3
+3 3 3 3 3
+3 3 3 3 3
 ```
 * 10번 문제
+>> 3x3 행렬의 합을 구하는 함수 프로그램
 ```
 #include<stdio.h>
 void add_matrix(int(*arr)[3], int(*brr)[3]) {
 	printf("X+Y 행렬:\n");
+	// 2차원 배열의 합을 구하고 출력
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
 			printf("%4d", arr[i][j] + brr[i][j]);
@@ -265,28 +300,46 @@ void add_matrix(int(*arr)[3], int(*brr)[3]) {
 int main(void) {
 	int arr[3][3] = { {10,20,30},{40,50,60},{70,80,90} };
 	int brr[3][3] = { {9,8,7},{6,5,4},{3,2,1} };
-	
+
 	printf("X 행렬:\n");
+	// X 2차원 배열 출력
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
 			printf("%3d ", arr[i][j]);
 		}
 		printf("\n");
 	}
+
 	printf("Y 행렬:\n");
+	// Y 2차원 배열 출력
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
 			printf("%3d ", brr[i][j]);
 		}
 		printf("\n");
 	}
+
+	// X,Y 2차원 배열을 매개변수로 전달
 	add_matrix(arr, brr);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+X 행렬:
+ 10  20  30
+ 40  50  60
+ 70  80  90
+Y 행렬:
+  9   8   7
+  6   5   4
+  3   2   1
+X+Y 행렬:
+  19  28  37
+  46  55  64
+  73  82  91
 ```
 * 11번 문제
 ```

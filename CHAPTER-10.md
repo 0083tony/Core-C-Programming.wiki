@@ -464,18 +464,23 @@ int main(void) {
 	};
 	struct PRODUCT input;
 	int stock[5] = { 10,10,10,10,10 };
+
 	for (;;) {
-		start:
+	start:
 		printf("제품명? ");
 		scanf("%[^\n]s", input.name);
-		if (*input.name == '.') {
-			break;
-		}
+
+		if (*input.name == '.') break;
+		
 		printf("주문할 수량?  ");
 		scanf("%d", &input.amount);
+
 		getchar(); // 버퍼값을 비우지 않으면 scanf 무시
+
 		for (int i = 0; i < 5; i++) {
+
 			if (*a[i].name == *input.name) {
+
 				if (a[i].stock >= input.amount) {
 					a[i].stock = a[i].stock - input.amount;
 					printf("결제 금액: %d  %s 재고: %d\n", input.amount * a[i].price, a[i].name, a[i].stock);
@@ -485,15 +490,28 @@ int main(void) {
 		}
 		printf("제품명이 잘못되었습니다.\n");
 	}
+
 	for (int i = 0; i < 5; i++) {
 		printf("[ %s  %d원  재고:%d ]\n", a[i].name, a[i].price, a[i].stock);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+제품명? 아메리카노
+주문할 수량?  5
+결제 금액: 20000  아메리카노 재고: 5
+제품명? 카페라떼
+주문할 수량?  3
+결제 금액: 13500  카페라떼   재고: 7
+제품명? .
+[ 아메리카노  4000원  재고:5 ]
+[ 카페라떼    4500원  재고:7 ]
+[ 프라푸치노  5000원  재고:10 ]
+[ 플랫화이트  5000원  재고:10 ]
+[ 치즈케이크  9900원  재고:10 ]
 ```
 * 12번 문제
 >> 공용체를 사용해 2바이트의 데이터 2개를 4바이트 데이터로 만드는 프로그램
@@ -508,24 +526,32 @@ union mydata {
 };
 int make_dword(short low, short high) {
 	union mydata a;
+
 	a.dword = high << 16;
 	a.dword = a.dword + low;
+
 	return a.dword;
 }
 int main(void) {
 	short low;
 	short high;
+
 	printf("low word? ");
 	scanf("%hi", &low);
 	printf("high word? ");
 	scanf("%hi", &high);
+
 	printf("dword data: %x\n", make_dword(low, high));
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+low word? 0x1234
+high word? 0xabcd
+dword data: abcd1234
 ```
 * 13번 문제
 >> 구조체를 사용해 직사각형 좌하단점, 우상단점의 좌표를 입력받고 출력하는 함수 프로그램
@@ -549,13 +575,18 @@ int main(void) {
 	scanf("%d %d", &RECT.x1, &RECT.y1);
 	printf("직사각형의 우상단점(x,y)? ");
 	scanf("%d %d", &RECT.x2, &RECT.y2);
+
 	print_rect(RECT);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+직사각형의 좌하단점(x,y)? 10 20
+직사각형의 우상단점(x,y)? 100 200
+[RECT 좌하단점: (10,20) 우상단점: (100,200)]
 ```
 * 14번 문제
 >> rand 함수를 사용해 0~99의 임의의 좌표를 생성하고, 직사각형 좌하단점보다 우상단점이 크도록 정규화한 후 직사각형의 중심점의 좌표를 출력하는 함수 프로그램
@@ -570,7 +601,7 @@ struct POINT {
 	int y1;
 	int y2;
 };
-void normalize_rect(int *arr,struct POINT *RECT,int a) {
+void normalize_rect(int* arr, struct POINT* RECT, int a) {
 	int temp;
 
 	for (int i = 0; i < 4; i++) {
@@ -589,6 +620,7 @@ void normalize_rect(int *arr,struct POINT *RECT,int a) {
 }
 void center_rect(struct POINT* RECT, int a) {
 	int ct1, ct2;
+
 	ct1 = (RECT[a].x1 + RECT[a].x2) / 2;
 	ct2 = (RECT[a].y1 + RECT[a].y2) / 2;
 
@@ -603,15 +635,18 @@ int main(void) {
 		for (int i = 0; i < 4; i++) {
 			arr[i] = rand() % 100;
 		}
-		normalize_rect(arr,RECT,a);
+		normalize_rect(arr, RECT, a);
 		center_rect(RECT, a);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+[ RECT좌하단점:(11,23) 우상단점:(33,97) ]       중심점:(22, 60)
+[ RECT좌하단점:(26,58) 우상단점:(71,98) ]       중심점:(48, 78)
+[ RECT좌하단점:(30,46) 우상단점:(61,66) ]       중심점:(45, 56)
 ```
 * 15번 문제
 >> 10개의 점의 좌표를 나타내는 POINT 구조체 배열을 사용해 x좌표를 기준으로 오름차순 정렬하여 출력하는 함수 프로그램
@@ -638,8 +673,10 @@ void swap_point(struct POINT* point) {
 		{point[8].x,point[8].y},
 		{point[9].x,point[9].y},
 	};
+
 	for (int i = 0; i < 10; i++) {
 		for (int k = 0; k < 9; k++) {
+
 			if (point[k].x > point[k + 1].x) {
 				temp = point[k].x;
 				point[k].x = point[k + 1].x;
@@ -649,6 +686,7 @@ void swap_point(struct POINT* point) {
 	}
 	for (int i = 0; i < 10; i++) {
 		for (int k = 0; k < 9; k++) {
+
 			if (point[i].x == save[k].x) {
 				point[i].y = save[k].y;
 			}
@@ -658,23 +696,31 @@ void swap_point(struct POINT* point) {
 int main(void) {
 	struct POINT point[10];
 	srand(time(NULL));
+
 	printf("<<정렬 전>>\n");
+
 	for (int i = 0; i < 10; i++) {
 		point[i].x = rand() % 100;
 		point[i].y = rand() % 100;
 		printf("(%d,%d) ", point[i].x, point[i].y);
 	}
+
 	printf("\n<<정렬 후>>\n");
 	swap_point(point);
+
 	for (int i = 0; i < 10; i++) {
 		printf("(%d,%d) ", point[i].x, point[i].y);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+<<정렬 전>>
+(87,95) (39,14) (78,43) (90,38) (16,88) (50,46) (47,36) (84,53) (73,3) (20,81)
+<<정렬 후>>
+(16,88) (20,14) (39,14) (47,36) (50,46) (73,3) (78,43) (84,53) (87,95) (90,38)
 ```
 * 16번 문제
 >> 곡명, 가수, 장르, 재생 시간을 저장하는 구조체와 장르의 열거체를 사용하는 프로그램
@@ -682,7 +728,6 @@ int main(void) {
 #define _CRT_SECURE_NO_WARRINGS
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 struct SONG {
 	char title[30];
 	char artist[30];
@@ -703,14 +748,17 @@ int main(void) {
 	{"아낙네","BTS",1,241},
 	{"NAPA","miwa",2,281}
 	};
+
 	enum Genre B[5] = { ROCK, HIP_HOP, OST, BALLAD, DANCE };
+
 	printf("제목 \t아티스트 \t장르 \t재생시간\n");
+
 	for (int i = 0; i < 5; i++) {
 		for (int k = 0; k < 8; k++) {
 			switch (B[i]) {
 			case ROCK:
 				if (ROCK == A[k].genre) {
-					printf("%s	%s		ROCK	%d초\n", A[k].title, A[k].artist,A[k].playtime);
+					printf("%s	%s		ROCK	%d초\n", A[k].title, A[k].artist, A[k].playtime);
 				}
 				break;
 			case HIP_HOP:
@@ -742,7 +790,15 @@ int main(void) {
 ```
 [실행 결과]
 
-
+제목    아티스트        장르    재생시간
+BIB     AC/DC           ROCK    255초
+Awake   BTS             HIP_HOP 226초
+봄날    BTS             HIP_HOP 278초
+아낙네  BTS             HIP_HOP 241초
+Rain    SNO             OST     243초
+NAPA    miwa            OST     281초
+봄비    장범준          BALLAD  181초
+TT      TWICE           DANCE   213초
 ```
 * 17번 문제
 >> 곡명, 가수명을 입력받아 해당 노래를 전부 찾아 출력하는 프로그램
@@ -767,13 +823,17 @@ int main(void) {
 	{"아낙네","BTS","HIP_HOP",241},
 	{"NAPA","miwa","OST",281}
 	};
+
 	char kw[20];
+
 	for (;;) {
 		printf("키워드(제목/아티스트)? ");
 		scanf_s("%[^\n]s", kw, 20);
+
 		if (*kw == '.') {
 			break;
 		}
+
 		for (int i = 0; i < 8; i++) {
 			int N = _strcmpi(A[i].title, kw);
 			if (N == 0) {
@@ -785,13 +845,20 @@ int main(void) {
 			}
 		}
 		getchar();
-	}		
+	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+키워드(제목/아티스트)? Rain
+Rain    SNO     HIP_HOP 243초
+키워드(제목/아티스트)? BTS
+Awake   BTS     HIP_HOP 226초
+봄날    BTS     HIP_HOP 278초
+아낙네  BTS     HIP_HOP 241초
+키워드(제목/아티스트)? .
 ```
 * 18번 문제
 >> 플레이리스트 기능을 구현하려고 한다. 플레이리스트에 추가할 노래는 번호로 선택하고 전체 곡 재생 시간과 목록을 항상 출력해야한다.
@@ -813,21 +880,26 @@ int main(void) {
 	{"봄비","장범준","BALLAD",181},
 	{"BIB","AC/DC","ROCK",255},
 	{"봄날","BTS","HIP_HOP",278},
-	{"아낙네","BTS","HIP_HOP",241},
+	{"아낙","BTS","HIP_HOP",241},
 	{"NAPA","Miwa","OST",281}
 	};
+
 	SONG* playlist[5] = { NULL };
 	int n = 0, m = 0;
-	char kw[20];
-	printf(" 제목\t\t아티스트\t장르\t\t재생시간\n");
+
+	printf(" 제목\t아티스트\t장르\t재생시간\n");
+
 	for (int i = 0; i < 8; i++) {
-		printf("%d:%s\t\t%s\t\t%s\t\t%d초\n", i + 1, A[i].title, A[i].artist, A[i].genre, A[i].playtime);
+		printf("%d:%s\t%s\t\t%s\t%d초\n", i + 1, A[i].title, A[i].artist, A[i].genre, A[i].playtime);
 	}
+
 	for (;;) {
 	start:
 		int playtime = 0;
+
 		printf("\n플레이리스트에 추가할 곡 번호? ");
 		scanf_s("%d", &n);
+
 		if (n == 0) {
 			break;
 		}
@@ -835,19 +907,48 @@ int main(void) {
 			printf("잘못된 곡 번호입니다.\n");
 			goto start;
 		}
-		playlist[m] = &A[n-1];
+
+		playlist[m] = &A[n - 1];
 		m++;
+
 		printf("<< 플레이리스트 >>\n");
+
 		for (int i = 0; i < m; i++) {
-			printf("%s\t\t%s\t\t%s\t\t%d초\n", (*playlist[i]).title, (*playlist[i]).artist, (*playlist[i]).genre, (*playlist[i]).playtime);
+			printf("%s\t%s\t\t%s\t%d초\n", (*playlist[i]).title, (*playlist[i]).artist, (*playlist[i]).genre, (*playlist[i]).playtime);
 			playtime = playtime + (*playlist[i]).playtime;
 		}
+
 		printf("총 재생시간: %d초\n", playtime);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
+ 제목   아티스트        장르    재생시간
+1:Rain  SNO             HIP_HOP 243초
+2:TT    TWICE           DANCE   213초
+3:Awake BTS             HIP_HOP 226초
+4:봄비  장범준          BALLAD  181초
+5:BIB   AC/DC           ROCK    255초
+6:봄날  BTS             HIP_HOP 278초
+7:아낙  BTS             HIP_HOP 241초
+8:NAPA  Miwa            OST     281초
 
+플레이리스트에 추가할 곡 번호? 4
+<< 플레이리스트 >>
+봄비    장범준          BALLAD  181초
+총 재생시간: 181초
+
+플레이리스트에 추가할 곡 번호? 8
+<< 플레이리스트 >>
+봄비    장범준          BALLAD  181초
+NAPA    Miwa            OST     281초
+총 재생시간: 462초
+
+플레이리스트에 추가할 곡 번호? 9
+잘못된 곡 번호입니다.
+
+플레이리스트에 추가할 곡 번호? 0
 ```

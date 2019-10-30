@@ -492,82 +492,115 @@ a:  9  8  7  6  5  4  3  2  1  0
 b:  0  1  2  3  4  5  6  7  8  9
 ```
 * 14번 문제
+>> 0~9 사이의 랜덤값의 횟수 만큼 0~99 사이의 난수를 크기가 10인 정수형 배열에 저장하고 출력을 반복하는 프로그램
 ```
 #include<stdio.h>
-#include<stdlib.h>
-#include<time.h>
-void rand_array(int *arr) {
+#include<stdlib.h> // srand(), rand()함수
+#include<time.h> // time()함수
+void rand_array(int* arr) {
 	for (int i = 0; i < 10; i++) {
+		// 크기가 10인 배열을 0~99 사이의 난수로 채움
 		arr[i] = rand() % 100;
 	}
 }
 int main(void) {
-	srand(time(NULL));
+	srand(time(NULL)); // 항상 다른 난수를 얻을 수 있다
 	int arr[10];
-	int count = rand() % 10;
-	
+	int count = rand() % 10; // count = 0~9 사이의 난수
+
 	printf("count = %d\n", count);
+
+	// count번 만큼 반복
 	for (int i = 0; i < count; i++) {
+		// arr를 매개변수로 전달
 		rand_array(arr);
+		// arr의 원소를 출력
 		for (int j = 0; j < 10; j++) {
 			printf("%4d", arr[j]);
 		}
 		printf("\n");
 	}
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+count = 5
+  83  35  70  60  10  89  25  16  26  66
+  79  42  66  83  13  32  77  53   3  30
+  66  31  41  41  23  56  38  47  32  55
+  56  50  45  76  43  83  16  77  25  41
+  80  21  22  90  71  43  78  38  92  98
 ```
 * 15번 문제
+>> 크기가 10인 배열을 0~99 사이의 난수로 채우고 오름차순으로 정렬해 출력하는 함수 프로그램
 ```
 #include<stdio.h>
-#include<stdlib.h>
-#include<time.h>
-void sort_array(int *arr) {
-	int temp
+#include<stdlib.h> // srand(), rand() 함수
+#include<time.h> // time() 함수
+void sort_array(int* arr) {
+	int temp;
+
 	for (int i = 0; i < 10; i++) {
 		for (int j = 0; j < 9; j++) {
 			if (arr[j] > arr[j + 1]) {
-				temp= arr[j];
+				// 대소비교를 통해 오름차순으로 정렬
+				temp = arr[j];
 				arr[j] = arr[j + 1];
-				arr[j + 1] = temp
+				arr[j + 1] = temp;
 			}
 		}
 	}
-	printf("\n정렬 후:");
-	for (int i = 0; i < 10; i++) {
-		printf("%3d", arr[i]);
-	}
 }
 int main(void) {
-	srand(time(NULL));
+	srand(time(NULL));// 항상 다른 결과를 얻음
 	int arr[10];
 
 	printf("정렬 전:");
+
 	for (int i = 0; i < 10; i++) {
+		// 0~99 사이의 난수를 arr[i]에 저장
 		arr[i] = rand() % 100;
 		printf("%3d", arr[i]);
 	}
+
 	sort_array(arr);
+
+	printf("\n정렬 후:");
+
+	for (int i = 0; i < 10; i++) {
+		printf("%3d", arr[i]);
+	}
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+정렬 전: 83 37 10 60 95 26  8 55 22 53
+정렬 후:  8 10 22 26 37 53 55 60 83 95
 ```
 * 16번 문제
+>> 0~99 사이의 난수를 크기가 10인 배열에 채우고 오름차순과 내림차순으로 정렬해 출력하는 함수
 ```
 #include<stdio.h>
-#include<stdlib.h>
-#include<time.h>
-void Ascending(int *arr) {
+#include<stdlib.h>// srand(), rand()함수
+#include<time.h>// time() 함수
+#define ASCENDING 0 
+#define DESENDING 1
+void sort_array_with_order(int* arr) {
 	int temp;
+
+	// 0이 아니면 #if ~ #endif 까지 컴파일 무시
+#if(ASCENDING == 0)
 	for (int i = 0; i < 10; i++) {
 		for (int j = 0; j < 9; j++) {
+			/* 대소비교를 통해 오름차순으로 정렬
+			ex) arr[1]가 arr[2]보다 크면 temp에 arr[1]을 저장하고 arr[1]에 arr[2]를 저장한다
+			그리고 arr[2]에 미리 저장해둔 temp의 값(초기의 arr[1])을 저장함*/
 			if (arr[j] > arr[j + 1]) {
 				temp = arr[j];
 				arr[j] = arr[j + 1];
@@ -576,101 +609,161 @@ void Ascending(int *arr) {
 		}
 	}
 	printf("\n오름차순 정렬 후:");
+
 	for (int i = 0; i < 10; i++) {
 		printf("%3d", arr[i]);
 	}
-}
-void Descending(int* arr) {
-	int min;
+#endif
+
+	// 1이 아니면 #if ~ #endif 까지 컴파일 무시
+#if(DESENDING == 1)
 	for (int i = 0; i < 10; i++) {
 		for (int j = 0; j < 9; j++) {
+			// 대소비교를 통해 내림차순으로 정렬
 			if (arr[j] < arr[j + 1]) {
-				min = arr[j];
+				temp = arr[j];
 				arr[j] = arr[j + 1];
-				arr[j + 1] = min;
+				arr[j + 1] = temp;
 			}
 		}
 	}
 	printf("\n내림차순 정렬 후:");
+
 	for (int i = 0; i < 10; i++) {
 		printf("%3d", arr[i]);
 	}
+#endif
 }
 int main(void) {
-	srand(time(NULL));
+	srand(time(NULL));// 항상 다른 결과를 얻음
 	int arr[10];
 
 	printf("정렬 전:");
+
 	for (int i = 0; i < 10; i++) {
+		// 0~99 사이의 난수를 arr[i]에 저장
 		arr[i] = rand() % 100;
 		printf("%3d", arr[i]);
 	}
-	Ascending(arr);
-	Descending(arr);
+
+	sort_array_with_order(arr); //배열을 매개변수로 전달
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+정렬 전: 25  0 42 74 78  3 87 48 34 50
+오름차순 정렬 후:  0  3 25 34 42 48 50 74 78 87
+내림차순 정렬 후: 87 78 74 50 48 42 34 25  3  0
 ```
 * 17번 문제
+>> 배열에 정수를 입력받아 저장하고 원소의 중복을 허용하는 함수 프로그래밍
 ```
 #include<stdio.h>
-void add_to_multiset(int* arr, int i, int a) {
-	for (int j = 0; j <= i; j++) {
-		printf("%d ", arr[j]);
+int add_to_multiset(int* arr, int size, int num) {
+	// 배열의 크기 10보다 입력한 횟수가 작으면 num을 배열에 저장
+	if (size < 10) {
+		arr[size] = num;
+		return 1;
 	}
+	else return 0;
 }
 int main(void) {
 	int arr[10];
-	int a;
+	int num, size = 0;
 
-	for (int i = 0; i < 10; i++) {
+	// 무한루프
+	for (;;) {
 		printf("배열에 추가할 원소? ");
-		scanf_s("%d", &a);
-		arr[i] = a;
-		add_to_multiset(arr,i, a);
-		printf("\n");
-	}
-}
+		scanf_s("%d", &num);
 
+		// 리턴값이 1이면 원소를 저장하고 출력
+		if (add_to_multiset(arr, size, num) == 1) {
+
+			for (int i = 0; i <= size; i++) {
+				printf("%d ", arr[i]);
+			}
+			size++;
+			printf("\n");
+		}// 리턴값이 1이 아니면 종료
+		else
+			break;
+	}
+	return 0;
+}
 ```
 ```
 [실행 결과]
 
-
+배열에 추가할 원소? 10
+10
+배열에 추가할 원소? 20
+10 20
+배열에 추가할 원소? 30
+10 20 30
+배열에 추가할 원소? 10
+10 20 30 10
+배열에 추가할 원소? 40
+10 20 30 10 40
+배열에 추가할 원소?
 ```
 * 18번 문제
+>> 배열에 정수를 입력받아 저장하고 원소의 중복을 허용하지 않는 함수 프로그래밍
 ```
 #include<stdio.h>
-void add_to_set(int* arr, int i, int a) {
-	for (int j = 0; j <= i; j++) {
-		printf("%d ", arr[j]);
+int add_to_set(int* arr, int size, int num) {
+	// 배열의 크기 10보다 입력한 횟수가 작으면 num을 배열에 저장
+	if (size < 10) {
+		arr[size] = num;
+		return 1;
 	}
+	else return 0;
 }
 int main(void) {
 	int arr[10];
-	int a;
+	int num, size = 0;
 
-	for (int i = 0; i < 10; i++) {
+	for (;;) {
 		printf("배열에 추가할 원소? ");
-		scanf_s("%d", &a);
-		arr[i] = a;
-		for (int n = 0; n < i; n++) {
-			if (arr[n] == arr[i]) {
-				printf("\n해당 원소가 이미 [%d]에 존재합니다.\n", n);
-				i--;
-			}
-		}
-		add_to_set(arr,i, a);
-		printf("\n");
-	}
-}
+		scanf_s("%d", &num);
 
+		// 리턴값이 1이면 원소를 저장하고 출력
+		if (add_to_set(arr, size, num) == 1) {
+
+			for (int n = 0; n < size; n++) {
+				// 배열에 같은 원소가 존재하면 index를 출력하고 저장하지 않음
+				if (arr[n] == arr[size]) {
+					printf("해당 원소가 이미 [%d]에 존재합니다.\n", n);
+					size--;
+				}
+			}
+			// 배열의 원소들을 출력
+			for (int j = 0; j <= size; j++) {
+				printf("%d ", arr[j]);
+			}
+
+			printf("\n");
+			size++;
+		}
+		else
+			break;
+	}
+	return 0;
+}
 ```
 ```
 [실행 결과]
 
-
+배열에 추가할 원소? 10
+10
+배열에 추가할 원소? 20
+10 20
+배열에 추가할 원소? 30
+10 20 30
+배열에 추가할 원소? 10
+해당 원소가 이미 [0]에 존재합니다.
+10 20 30
+배열에 추가할 원소?
 ```

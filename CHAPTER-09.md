@@ -480,11 +480,13 @@ WRONG WORD!!! YOU FAILED!!
 count: 3
 ```
 * 12번 문제
+>> 입력받은 문자열을 회전하여 출력하는 프로그램
 ```
+/*예제문제의 조건과 동작이 다름
+음수 입력시 왼쪽으로 이동하지 않음*/
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
 #include<string.h>
-#include<ctype.h>
 #define MAX 256
 void reverse(char* word) {
 	size_t size = strlen(word);
@@ -500,75 +502,100 @@ int main(void) {
 	char word[MAX] = "";
 	char wordA[MAX] = "";
 	char wordB[MAX] = "";
-	size_t  a, n;
-
+	size_t key;
+	
 	printf("문자열? ");
 	scanf("%[^\n]s", word);
-	n = strlen(word);
+
 	for (;;) {
 		printf("이동할 글자수? ");
-		scanf("%zd", &a);
-		if (a == 0)break;
-		getchar();
-		for (size_t i = 0; i < n; i++) {
-			if (i < n - a) {
+		scanf("%d", &key);
+
+		if (key == 0)break;
+
+		for (size_t i = 0; i < strlen(word); i++) {
+			if (i < strlen(word) - key) {
 				wordA[i] = word[i];
 			}
-			else wordB[n-i-1] = word[i];
+			else wordB[strlen(word) - i - 1 ] = word[i];
+			if (i == strlen(word) - key) {
+				wordA[i] = NULL;
+			}
 		}
+
 		reverse(wordB);
-		printf("%s%s\n", wordB, wordA);
+
+		word[0] = '\0';
+
+		strcat(word, wordB);
+		strcat(word, wordA);
+
+		printf("%s\n", word);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+문자열? Happy Halloween
+이동할 글자수? 2
+enHappy Hallowe
+이동할 글자수? 0
 ```
 * 13번 문제
+>> 앱의 사용팁을 보여주는 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
-#include<ctype.h>
-#include<time.h>
+#include<stdlib.h>// srand(),rand()함수
+#include<time.h>// time()함수
 #define MAX 256
 int main(void) {
-	srand((unsigned int)time(0));
-	char tip[3][MAX] = {
+	srand(time(NULL));
+	char tip[4][MAX] = {
 		"Live Photo의 스틸 이미지를 변경할 수 있습니다.",
 		"스크린 타임에서 iPhone의 하루 사용 시간을 확인할 수 있습니다.",
-		"C는 너무 재미가 없어요..빨리 Python으로 탈출합시다."
+		"C언어는 객체 지향도 못하는 바보",
+		"예비군가기 싫다..."
 	};
+
 	printf("엔터키를 누를 때마다 사용 팁을 보여줍니다.\n");
+
 	while (getchar() != EOF) {
-		int a = rand() % 3;
+		int a = rand() % 4;
 		printf("%s\n", tip[a]);
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
+엔터키를 누를 때마다 사용 팁을 보여줍니다.
 
+스크린 타임에서 iPhone의 하루 사용 시간을 확인할 수 있습니다.
+
+예비군가기 싫다...
+
+Live Photo의 스틸 이미지를 변경할 수 있습니다.
 ```
 * 14번 문제
+>> 입력받은 아이디가 유효한지 검사하는 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include<string.h>// strlen()함수
 #define MAX 256
 int main(void) {
 	char ID[MAX] = "";
 	size_t a;
-	
-	start:
+
+start:
 	printf("ID? ");
 	scanf("%s", ID);
 	a = strlen(ID);
+
 	if (a < 8) {
 		printf("ID는 8자 이상이어야 합니다.\n");
 		goto start;
@@ -584,29 +611,36 @@ int main(void) {
 		}
 	}
 	printf("%s는 ID로 사용할 수 있습니다.\n", ID);
-}
 
+	return 0;
+}
 ```
 ```
 [실행 결과]
 
-
+ID? admin
+ID는 8자 이상이어야 합니다.
+ID? 1004admin
+ID는 영문자로 시작해야 합니다.
+ID? admin1004
+admin1004는 ID로 사용할 수 있습니다.
 ```
 * 15번 문제
+>> 시,분,초를 정수로 입력받아 문자열로 만들어 리턴하는 함수 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
-#include<ctype.h>
-int time_to_string(char* time, int a, int h, int m, int s) {
+#include<string.h>// strlen()함수
+char time_to_string(char* time, int a, int h, int m, int s) {
 
 	if (h > 24 || m > 60 || s > 60) {
 		return -1;
 	}
+	// 정수를 문자열로 변환
 	sprintf(&time[0], "% d", h);
 	sprintf(&time[4], "% d", m);
 	sprintf(&time[8], "% d", s);
+
 	time[3] = ':';
 	time[7] = ':';
 
@@ -615,33 +649,37 @@ int time_to_string(char* time, int a, int h, int m, int s) {
 int main(void) {
 	char time[12];
 	int h, m, s;
-	int a = strlen(time);
+	int a = strlen(time); // 문자열의 크기
 
 	printf("시 분 초? ");
 	scanf("%d %d %d", &h, &m, &s);
+
 	time_to_string(time, a, h, m, s);
+
 	printf("%s", time);
+
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+시 분 초? 12 34 56
+ 12: 34: 56
 ```
 * 16번 문제
+>> id와 pw의 오류를 3회까지 허용하는 로그인 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
-#include<ctype.h>
+#include<string.h>// strcmp()함수
 #define MAX 256
 /*
 1. ID: abc123  PASS:123abc
 2. ID: mmm123  PASS:123mmm
 3. ID: mango   PASS:delicious
 4. ID: need    PASS:money
-5. ID: admin   PASS:wnat_to_go_home
+5. ID: admin   PASS:want_to_go_home
 */
 int main(void) {
 	int num = 0;
@@ -657,79 +695,100 @@ int main(void) {
 		"123mmm",
 		"delicious",
 		"money",
-		"wnat_to_go_home"
+		"want_to_go_home"
 	};
 	char id[MAX] = "";
 	char pass[MAX] = "";
-	
+
 	for (;;) {
+	start:
+
 		printf("ID: ");
 		scanf("%s", id);
 		printf("PW: ");
 		scanf("%s", pass);
 
 		for (int i = 0; i < 5; i++) {
-			if (strcmp(ID[i],id)==0) { //check ID
+			if (strcmp(ID[i], id) == 0) { //check ID
 				if (strcmp(PASS[i], pass) == 0) { //check PW
 					printf("로그인 성공!\n");
-					break;
+					return 0;
 				}
-				else printf("패스워드가 틀렸습니다.\n");
+				else {
+					printf("패스워드가 틀렸습니다.\n");
+					num++;
+					goto start;
+				}
 			}
-		}printf("해당 id가 없습니다.\n");
+		}
+		printf("해당 id가 없습니다.\n");
 		num++;
+
 		if (num == 3) {
 			printf("로그인 실패 횟수 초과\n");
 			break;
 		}
 	}
-		
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+ID: Meka
+PW: abc123
+해당 id가 없습니다.
+ID: admin
+PW: abc123123
+패스워드가 틀렸습니다.
+ID: admin
+PW: want_to_go_home
+로그인 성공!
 ```
 * 17번 문제
+>> 노래 제목을 20개 까지 저장하고 관리하는 프로그램
 ```
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
-#include<ctype.h>
-void add(const char(*psong)[41],  int b) {
-	printf("노래제목?");
+void add(const char(*psong)[40], int b) {
+	printf("노래제목? ");
 	getchar();
-	scanf("%[^\n]s" , psong[b]);
+	scanf("%[^\n]s", psong[b]);
 }
-void modify(const char(*psong)[41], int b) {
-	char search[41];
+void modify(const char(*psong)[40], int b) {
+	char search[40];
+	int find = 0;
+
 	printf("찾을 노래 제목? ");
 	getchar();
 	scanf("%[^\n]s", search);
-	for (size_t i = 0; i < b; i++) {
-		if (psong[i][41] == *search) {
+
+	for (int i = 0; i < b; i++) {
+
+		if (psong[i][40] == *search) {
 			printf("수정할 제목? ");
 			getchar();
-			scanf("%[^\n]s", psong[i+1]);
+			scanf("%[^\n]s", psong[i + 1]);
+			find++;
 		}
-		else printf("노래를 찾을수 없습니다.\n");
 	}
+	if (find == 0) printf("노래를 찾을수 없습니다.\n");
 }
-void list(const char(*psong)[41],  int b) {
+void list(const char(*psong)[40], int b) {
 	printf("<<노래목록>>\n");
-	for (size_t i = 0; i < b; i++) {
+
+	for (int i = 0; i < b; i++) {
 		printf("%s\n", psong[i]);
 	}
 }
 int main(void) {
-	char song[20][41];
+	char song[20][40];
 	unsigned int a, b = 0;
 
 	for (;;) {
 		printf("[ 0.종료 1.추가 2.수정 3.목록 ] 선택? ");
 		scanf("%d", &a);
+
 		if (a > 3) {
 			printf("올바른 숫자를 입력해 주세요.\n");
 		}
@@ -741,10 +800,22 @@ int main(void) {
 		if (a == 3)list(song, b);
 		if (a == 0)break;
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+[ 0.종료 1.추가 2.수정 3.목록 ] 선택? 1
+노래제목? DNA
+[ 0.종료 1.추가 2.수정 3.목록 ] 선택? 1
+노래제목? Fke Love
+[ 0.종료 1.추가 2.수정 3.목록 ] 선택? 2
+찾을 노래 제목? Fke Love
+수정할 제목? Fake Love
+[ 0.종료 1.추가 2.수정 3.목록 ] 선택? 3
+<<노래목록>>
+DNA
+Fake Love
+[ 0.종료 1.추가 2.수정 3.목록 ] 선택? 0
 ```

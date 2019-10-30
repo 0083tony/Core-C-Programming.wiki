@@ -427,11 +427,11 @@ int main(void) {
 영문 이름? .
 ```
 * 11번 문제
+>> 최소 2문자 이상으로 입력해야하는 끝말잇기 게임 프로그램 
 ```
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-#include<string.h>
-#include<ctype.h>
+#include<string.h>// strlen()함수
 #define MAX 256
 int main(void) {
 	char word[MAX] = "";
@@ -440,16 +440,23 @@ int main(void) {
 
 	printf("word? ");
 	scanf("%s", word);
-	check_word = word[strlen(word)-1];
+
+	check_word = word[strlen(word) - 1];
 	count++;
+
 	for (;;) {
-		start:
+	start:
 		printf("word? ");
 		scanf("%s", word);
+
+		// 2글자 이하는 다시 입력
 		if (strlen(word) < 3) {
 			printf("too short, try again\n");
 			goto start;
-		}else if (check_word != word[0]) {
+		}
+		/* 이전 단어의 끝 문자와 입력받은 단어의 첫 문자가 틀리면
+		성공 횟수 출력 후 프로그램을 종료*/
+		else if (check_word != word[0]) {
 			printf("WRONG WORD!!! YOU FAILED!!\n");
 			printf("count: %d", count);
 			break;
@@ -457,13 +464,20 @@ int main(void) {
 		check_word = word[strlen(word) - 1];
 		count++;
 	}
+	return 0;
 }
-
 ```
 ```
 [실행 결과]
 
-
+word? X-mas
+word? ski
+word? so
+too short, try again
+word? iso
+word? byebye
+WRONG WORD!!! YOU FAILED!!
+count: 3
 ```
 * 12번 문제
 ```

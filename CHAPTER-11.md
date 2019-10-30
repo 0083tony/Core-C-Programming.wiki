@@ -173,7 +173,7 @@ int main(void) {
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 int arr[10][10];
-int power(int num,int i) {
+int power(int num, int i) {
 	if (i == 0)
 		return 1;
 	else
@@ -181,17 +181,30 @@ int power(int num,int i) {
 }
 int main(void) {
 	int num;
+
 	printf("밑(base)? ");
 	scanf("%d", &num);
+
 	for (int i = 0; i < 10; i++) {
 		printf("%d ^ %d = %d\n", num, i, power(num, i));
 	}
+	return 0;
 }
 ```
 ```
 [실행 결과]
 
-
+밑(base)? 3
+3 ^ 0 = 1
+3 ^ 1 = 3
+3 ^ 2 = 9
+3 ^ 3 = 27
+3 ^ 4 = 81
+3 ^ 5 = 243
+3 ^ 6 = 729
+3 ^ 7 = 2187
+3 ^ 8 = 6561
+3 ^ 9 = 19683
 ```
 * 7번 문제
 >> 재귀 함수를 사용해 피보나치 수열과 거듭제곱을 구하는 함수의 함수포인터를 사용한 프로그램

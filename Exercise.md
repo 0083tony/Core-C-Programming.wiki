@@ -14,7 +14,7 @@ int main(void) {
 }
 ```
 ```
-[수정]
+[정답]
 
 #include <stdio.h>
 int main() {
@@ -40,7 +40,7 @@ int Main(void) {
 }
 ```
 ```
-[수정]
+[정답]
 
 // test.c
 #include <stdio.h>
@@ -73,7 +73,7 @@ int main(void) {
 pi = 3.14
 ```
 ```
-[수정]
+[정답]
 
 #include <stdio.h>
 
@@ -106,7 +106,7 @@ int main(void) {
 현재시간 09:00
 ```
 ```
-[수정]
+[정답]
 
 #include <stdio.h>
 
@@ -136,7 +136,7 @@ int main(void) {
 }
 ```
 ```
-[수정]
+[정답]
 
 // test.c
 #include <stdio.h>

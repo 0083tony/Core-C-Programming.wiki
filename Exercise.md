@@ -84,3 +84,68 @@ int main(void) {
 	return 0;
 }
 ```
+* p68-14
+>> 프로그램의 실행결과를 보고 소스 코드의 빈칸을 작성
+```
+[원본]
+
+#include <stdio.h>
+
+int main(void) {
+	int hour, minute;
+	hour = 9;
+	minute = 0;
+	printf("현재시간 _____:_____\n", hour, minute);
+
+	return 0;
+}
+```
+```
+[실행 결과]
+
+현재시간 09:00
+```
+```
+[수정]
+
+#include <stdio.h>
+
+int main(void) {
+	int hour, minute;
+	hour = 9;
+	minute = 0;
+	printf("현재시간 %02d:%02d\n", hour, minute);
+
+	return 0;
+}
+```
+* p69-19
+>> 문자열을 입력받아서 출력하는 프로그램의 빈칸을 작성
+```
+[원본]
+
+// test.c
+#include _____
+
+int main(void) {
+	char str[20];
+	scanf_s("%s", _____);
+	printf("str = _____\n", str);
+
+	return 0;
+}
+```
+```
+[수정]
+
+// test.c
+#include <stdio.h>
+
+int main(void) {
+	char str[20];
+	scanf_s("%s", str, 20);
+	printf("str = %s\n", str);
+
+	return 0;
+}
+```
